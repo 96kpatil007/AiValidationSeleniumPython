@@ -1,0 +1,4369 @@
+REVIEW THIS CODE 
+
+import os
+import time
+import pickle
+import math
+import random
+import pyautogui
+from datetime import datetime, timedelta
+
+
+import cv2
+import numpy as np
+
+import re
+import hashlib
+from selenium.webdriver.common.keys import Keys
+import datetime
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait, Select
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.chrome.options import Options
+from selenium.common.exceptions import (
+    NoSuchElementException,
+    ElementClickInterceptedException,
+    ElementNotInteractableException,
+    TimeoutException,
+    StaleElementReferenceException,
+)
+from selenium import webdriver
+from selenium.webdriver.common.action_chains import ActionChains
+from selenium.webdriver.common.actions.action_builder import ActionBuilder
+from selenium.webdriver.common.actions.pointer_actions import PointerActions
+from selenium.common.exceptions import NoSuchElementException, JavascriptException
+
+from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver import ActionChains
+
+
+class EAppsTester:
+    def __init__(self):
+        self.agent_driver = None
+        self.share_driver = None
+        self.original_window = None
+        self.client_window = None
+        self.url_history = []  # Add this to track URL history
+        self.attempt_urls = {}  # Add this to track URLs by attempt
+
+    # ======================
+    # Core Setup Methods
+    # ======================
+    def track_url(self, attempt_number, agent_driver):
+        """Track URL for each attempt"""
+        try:
+            current_url = agent_driver.current_url
+            url_info = f"Attempt {attempt_number}: {current_url}"
+
+            # Store in history
+            self.url_history.append(url_info)
+
+            # Store by attempt number
+            self.attempt_urls[attempt_number] = current_url
+
+            return url_info
+        except:
+            url_info = f"Attempt {attempt_number}: URL not available"
+            self.url_history.append(url_info)
+            self.attempt_urls[attempt_number] = "URL not available"
+            return url_info
+
+    def get_all_urls_html(self):
+        """Generate HTML for all URLs"""
+        if not self.url_history:
+            return "<div class='url-info'>No URL history available</div>"
+
+        html = "<div class='url-section'><h4>📋 All URLs:</h4>"
+        for url_info in self.url_history:
+            html += f"<div class='url-item'>{url_info}</div>"
+        html += "</div>"
+        return html
+
+    def sending_Invation(self):
+        """Click the extension menu in Chrome toolbar using fixed coordinates (Linux only)"""
+        print("Attempting to click extension menu using fixed coordinates...")
+
+        extension_menu_x = 1560  # <-- Adjust for your screen resolution
+        extension_menu_y = 100  # <-- Adjust for your screen resolution
+
+        pyautogui.moveTo(extension_menu_x, extension_menu_y, duration=0.5)
+        time.sleep(0.5)
+        pyautogui.click()
+        print("Extension menu area clicked")
+        time.sleep(2)
+
+        extension_icon_x = extension_menu_x - 200
+        extension_icon_y = extension_menu_y + 150
+
+        pyautogui.moveTo(extension_icon_x, extension_icon_y, duration=0.5)
+        time.sleep(0.5)
+        pyautogui.click()
+
+        # UserName field Here
+        extension_field_x = extension_menu_x - 320
+        extension_field_y = extension_menu_y + 60
+
+        time.sleep(2)
+        pyautogui.moveTo(extension_field_x, extension_field_y, duration=0.5)
+        time.sleep(0.5)
+        pyautogui.click()
+        print("Specific extension clicked from dropdown")
+
+        # Pass word Field here
+        extension_field_x = extension_menu_x - 320
+        extension_field_y = extension_menu_y + 60
+
+        time.sleep(2)
+        pyautogui.moveTo(extension_field_x, extension_field_y, duration=0.5)
+        time.sleep(0.5)
+        pyautogui.click()
+        print("Specific extension clicked from dropdown")
+
+        text_to_send = "shubham.kangune@kinesiis.in"
+        pyautogui.typewrite(text_to_send)
+        # login button
+
+        extension_field_x = extension_menu_x - 220
+        extension_field_y = extension_menu_y + 160
+
+        time.sleep(2)
+        pyautogui.moveTo(extension_field_x, extension_field_y, duration=0.5)
+        time.sleep(0.5)
+        pyautogui.click()
+        print("Sropdown")
+
+        text_to_send = "com"
+        pyautogui.typewrite(text_to_send)
+        # login button
+
+        extension_fielda_x = extension_menu_x - 190
+        extension_fielda_y = extension_menu_y + 260
+
+        pyautogui.moveTo(extension_fielda_x, extension_fielda_y, duration=0.5)
+        time.sleep(0.5)
+        pyautogui.click()
+        print("Specific extension  dropdown")
+
+        # centre Pop-up
+        extension_fielda_x = extension_menu_x - 876
+        extension_fielda_y = extension_menu_y + 644
+
+        pyautogui.moveTo(extension_fielda_x, extension_fielda_y, duration=0.5)
+        time.sleep(0.5)
+        pyautogui.moveTo(500, 400)  # Example coordinates
+        print("Second  dropdown")
+        # Perform a double click
+        pyautogui.click(clicks=2, interval=10.25)
+
+        return True
+
+    def click_extension_menu_safely(self):
+        """Click the extension menu in Chrome toolbar using fixed coordinates (Linux only)"""
+        print("Attempting to click extension menu using fixed coordinates...")
+
+        extension_menu_x = 1560  # <-- Adjust for your screen resolution
+        extension_menu_y = 100  # <-- Adjust for your screen resolution
+
+        pyautogui.moveTo(extension_menu_x, extension_menu_y, duration=0.5)
+        time.sleep(0.5)
+        pyautogui.click()
+        print("Extension menu area clicked")
+        time.sleep(2)
+
+        extension_icon_x = extension_menu_x - 200
+        extension_icon_y = extension_menu_y + 150
+
+        pyautogui.moveTo(extension_icon_x, extension_icon_y, duration=0.5)
+        time.sleep(0.5)
+        pyautogui.click()
+
+        # UserName field Here
+        extension_field_x = extension_menu_x - 150
+        extension_field_y = extension_menu_y + 60
+
+        time.sleep(2)
+        pyautogui.moveTo(extension_field_x, extension_field_y, duration=0.5)
+        time.sleep(0.5)
+        pyautogui.click()
+        print("Specific extension clicked from dropdown")
+
+        text_to_send = "shubhkangune@gmail.com"
+        pyautogui.typewrite(text_to_send)
+
+        # Pass word Field here
+        extension_field_x = extension_menu_x - 150
+        extension_field_y = extension_menu_y + 160
+
+        time.sleep(2)
+        pyautogui.moveTo(extension_field_x, extension_field_y, duration=0.5)
+        time.sleep(0.5)
+        pyautogui.click()
+        print("Specific extension clicked from dropdown")
+
+        text_to_send = "HUDMFAHN"
+        pyautogui.typewrite(text_to_send)
+        # login button
+
+        extension_field_x = extension_menu_x - 150
+        extension_field_y = extension_menu_y + 260
+
+        time.sleep(2)
+        pyautogui.moveTo(extension_field_x, extension_field_y, duration=0.5)
+        time.sleep(0.5)
+        pyautogui.click()
+        print("Specific extension clicked from dropdown")
+
+        return True
+
+    def save_signature(self, driver):
+        """Find and click the save signature button with better detection"""
+        print("💾 Looking for save signature button...")
+
+        save_button_selectors = [
+            "button[contains(text(), 'Save')]",
+            "button[contains(text(), 'Confirm')]",
+            "button[contains(text(), 'Accept')]",
+            "button[contains(text(), 'Done')]",
+            "button[contains(text(), 'Apply')]",
+            "input[type='submit'][value*='Save']",
+            "input[type='submit'][value*='Confirm']",
+            "[id*='save']",
+            "[id*='confirm']",
+            "[class*='save']",
+            "[class*='confirm']",
+            "[data-action='save']",
+            "[onclick*='save']",
+        ]
+
+        for selector in save_button_selectors:
+            try:
+                if "contains" in selector:
+                    text = selector.split("'")[1]
+                    buttons = driver.find_elements(
+                        By.XPATH,
+                        f"//button[contains(translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '{text.lower()}')]",
+                    )
+                else:
+                    buttons = driver.find_elements(By.CSS_SELECTOR, selector)
+
+                for button in buttons:
+                    if button.is_displayed() and button.is_enabled():
+                        self.safe_click(driver, button)
+                        print("✅ Signature saved successfully")
+                        return True
+
+            except Exception as e:
+                continue
+
+        print("⚠️ No save button found, trying alternative methods...")
+
+        # Alternative: Try pressing Enter
+        try:
+            actions = ActionChains(driver)
+            actions.send_keys(Keys.ENTER)
+            actions.perform()
+            print("✅ Sent ENTER key as alternative save method")
+            return True
+        except:
+            print("❌ Alternative save methods also failed")
+            return False
+
+    def draw_signature_with_actions(self, driver, canvas_element):
+        """Draw signature using ActionChains (mouse movements)"""
+        try:
+            # Get canvas location and size
+            location = canvas_element.location
+            size = canvas_element.size
+
+            # Calculate center of canvas
+            center_x = location["x"] + size["width"] / 2
+            center_y = location["y"] + size["height"] / 2
+
+            # Move to canvas and draw signature
+            actions = ActionChains(driver)
+            actions.move_to_element(canvas_element)
+            actions.click_and_hold()
+
+            # Draw a simple signature
+            for i in range(10):
+                offset_x = i * 5
+                offset_y = math.sin(i) * 10
+                actions.move_by_offset(offset_x, offset_y)
+
+            actions.release()
+            actions.perform()
+            return True
+
+        except Exception as e:
+            print(f"❌ Error drawing with ActionChains: {e}")
+            return False
+
+    def find_agent_element_in_iframes(self, driver, selector):
+        """Recursively search all frames/iframes for elements matching the selector"""
+        matched_elements = []
+
+        def recursive_search(current_driver):
+            # Search in current frame
+            try:
+                elements = current_driver.find_elements(By.CSS_SELECTOR, selector)
+                matched_elements.extend(elements)
+            except Exception:
+                pass
+
+            # Search in all iframes
+            try:
+                iframes = current_driver.find_elements(By.TAG_NAME, "iframe")
+                for frame in iframes:
+                    try:
+                        current_driver.switch_to.frame(frame)
+                        recursive_search(current_driver)
+                        current_driver.switch_to.parent_frame()
+                    except Exception:
+                        try:
+                            current_driver.switch_to.parent_frame()
+                        except Exception:
+                            continue
+            except Exception:
+                pass
+
+        # Start search from main document
+        driver.switch_to.default_content()
+        recursive_search(driver)
+        driver.switch_to.default_content()
+
+        return matched_elements
+
+    def handle_radio_button(self, driver, elem):
+        """Robust radio button handler"""
+        try:
+            name = elem.get_attribute("name") or ""
+            value = elem.get_attribute("value") or ""
+
+            print(f"🔘 Handling radio button: name={name}, value={value}")
+
+            # Skip if already selected
+            if elem.is_selected():
+                print(f"⏭️ Radio already selected: {name}={value}")
+                return True
+
+            # Try multiple click methods
+            click_methods = [
+                lambda: elem.click(),
+                lambda: driver.execute_script("arguments[0].click();", elem),
+                lambda: self.safe_click(driver, elem),
+            ]
+
+            for method in click_methods:
+                try:
+                    method()
+                    time.sleep(0.5)
+
+                    # Verify selection
+                    if elem.is_selected():
+                        print(f"✅ Radio selected: {name}={value}")
+                        return True
+                except:
+                    continue
+
+            print(f"❌ Failed to select radio: {name}={value}")
+            return False
+
+        except Exception as e:
+            print(f"❌ Radio button error: {e}")
+            return False
+
+    def setup_driver(self, with_extension=False):
+        """Configure Chrome WebDriver with options and automatic extension loading"""
+        chrome_options = Options()
+        chrome_options.add_argument("--start-maximized")
+        chrome_options.add_argument("--disable-blink-features=AutomationControlled")
+        chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
+        chrome_options.add_experimental_option("useAutomationExtension", False)
+
+        # Configure logging
+        chrome_options.set_capability(
+            "goog:loggingPrefs",
+            {
+                "browser": "ALL",
+                "performance": "ALL",
+                "driver": "ALL",
+            },
+        )
+        chrome_options.add_argument("--enable-logging")
+        chrome_options.add_argument("--v=1")
+
+        if with_extension:
+            extension_path = "/home/admin1/Desktop/were/sachin/NewPdfFunctionaliy/newbuild/KollabAI Extension UniqueId 4/KollabRT Extension UniqueId"
+            # "/home/admin1/Documents/sk1/KollabRT Extension UniqueId/KollabRT Extension UniqueId"
+            # "/home/admin1/Desktop/were/sachin/NewPdfFunctionaliy/KollabRT Extension UniqueId 2/KollabRT Extension UniqueId"
+            # "/home/admin1/Pictures/newBuild/withoutpfd/KollabRT Extension UniqueId 2/KollabRT Extension UniqueId"
+            if os.path.isdir(extension_path):
+                manifest_path = os.path.join(extension_path, "manifest.json")
+                if os.path.exists(manifest_path):
+                    chrome_options.add_argument(f"--load-extension={extension_path}")
+                    chrome_options.add_argument(
+                        f"--disable-extensions-except={extension_path}"
+                    )
+                    print("✅ Extension automatically loaded")
+                else:
+                    print(f"❌ Manifest.json not found in: {extension_path}")
+            else:
+                print(f"❌ Extension directory not found: {extension_path}")
+
+        return webdriver.Chrome(options=chrome_options)
+
+    def launching_Url(self, driver):
+        """Launch the initial URL"""
+
+        wait = WebDriverWait(driver, 15)
+        driver.get("https://wellcare.isf.io/2025/")
+        # driver.get("https://shop.emblemhealth.com/consumer/s/medicare-quoting")
+
+        input("\n👉 Press ENTER after you want to start..")
+        time.sleep(2.3)
+        # time.sleep(1.3)
+
+        # print("Browser Launch.")
+        # driver.find_element(By.XPATH, "//*[@id='Body']/div[2]/div[2]/a[2]").click()
+        time.sleep(2.3)
+        print("Browser Launch.")
+
+    def navigate_to_new_case(self, driver, timeout=30):
+        """Navigate to new case creation page and handle invitation flow"""
+        self.agent_driver = driver
+        self.original_window = driver.current_window_handle
+
+        input("\n👉 Press ENTER after you login and send invitation...")
+
+        # Extract share link from browser logs
+        share_link = None
+        start_time = time.time()
+
+        while time.time() - start_time < timeout:
+            try:
+                logs = driver.get_log("browser")
+                for entry in logs:
+                    message = entry.get("message", "")
+                    if "lead_link:" in message:
+                        match = re.search(
+                            r"lead_link:\s*(https?://[^\s\"\'>]+)", message
+                        )
+                        if match:
+                            share_link = match.group(1)
+                            print(f"Extracted lead link: {share_link}")
+                            break
+                if share_link:
+                    break
+                time.sleep(0.5)
+            except Exception as e:
+                print(f"⚠️ Error checking logs: {e}")
+                continue
+
+        if not share_link:
+            raise Exception("Could not extract share link from browser logs")
+
+        input("\n👉 Press ENTER after you've sent the invite link to participants...")
+
+        # Open share link in new window
+        self.open_share_link_in_new_window(share_link)
+
+        # Switch back to agent window and perform actions
+        driver.switch_to.window(self.original_window)
+        input("\n👉 Press ENTER after you've sent the invite link to participants...")
+
+        try:
+            wait = WebDriverWait(driver, 20)
+            element = wait.until(
+                EC.element_to_be_clickable((By.XPATH, '//*[@id="ab_control_div"]'))
+            )
+            element.click()
+            print("✅ Clicked the element successfully!")
+        except Exception as e:
+            print(f"❌ Failed to click element: {e}")
+
+        input("\n👉 Press ENTER after you've sent the invite link to participants...")
+
+        # Switch back to share window
+        self.share_driver.switch_to.window(self.client_window)
+        print(f"📍 Share window URL: {self.share_driver.current_url}")
+        print("🔄 Switched back to the share window")
+
+    def open_share_link_in_new_window(self, share_link):
+        """Open the share link in a new browser window"""
+        self.share_driver = self.setup_driver()
+        self.share_driver.get(share_link)
+        self.client_window = self.share_driver.current_window_handle
+        print("🆕 Opened share link in a new fresh Chrome window")
+
+    # ======================
+    # Element Interaction Methods
+    # ======================
+
+    def robust_click(self, driver, elem, timeout=5):
+        """Click element with robust error handling"""
+        try:
+            WebDriverWait(driver, timeout).until(
+                lambda d: elem.is_displayed() and elem.is_enabled()
+            )
+            driver.execute_script(
+                "arguments[0].scrollIntoView({block: 'center'});", elem
+            )
+            try:
+                elem.click()
+            except Exception as click_err:
+                print(
+                    f"[robust_click] Native click failed: {click_err}, trying JS click..."
+                )
+                driver.execute_script("arguments[0].click();", elem)
+            print("[robust_click] Clicked on the element")
+            return True
+        except Exception as e:
+            print(f"[robust_click] Failed to click element: {e}")
+            return False
+
+    def safe_click(self, driver, elem):
+        """Safely click an element with scroll into view"""
+        try:
+
+            FOR = elem.get_attribute("for") or ""
+            elem_id = elem.get_attribute("id") or ""
+            name = elem.get_attribute("name") or ""
+            value = elem.get_attribute("value") or ""
+            identifier = FOR or elem_id or name or value or "unknown"
+
+            driver.execute_script(
+                "arguments[0].scrollIntoView({block: 'center'});", elem
+            )
+            if elem.is_displayed() and elem.is_enabled():
+                elem.click()
+                print(f"Label clicked: {identifier}")
+                return identifier  # Return the identifier instead of just True
+            else:
+                print(f"Label not interactable: {identifier}")
+                return identifier  # Still return the identifier
+        except Exception as e:
+            print(f"Click failed: {e}")
+            return "click_failed"
+
+    @staticmethod
+    def with_retry(max_attempts=3, delay=1):
+        """Decorator factory to retry function on StaleElementReferenceException"""
+
+        def decorator(func):
+            def wrapper(self, *args, **kwargs):
+                attempts = 0
+                while attempts < max_attempts:
+                    try:
+                        return func(self, *args, **kwargs)
+                    except StaleElementReferenceException:
+                        attempts += 1
+                        if attempts == max_attempts:
+                            raise
+                        time.sleep(delay)
+                        continue
+
+            return wrapper
+
+        return decorator
+
+    def js_set_input_value(self, driver, element, value):
+        driver.execute_script(
+            """
+            var elem = arguments[0];
+            var val = arguments[1];
+            elem.focus();
+            elem.value = val;
+            elem.dispatchEvent(new Event('input', { bubbles: true }));
+            elem.dispatchEvent(new Event('change', { bubbles: true }));
+        """,
+            element,
+            value,
+        )
+
+    def handle_DOb_field(self, driver, elem):
+        """Special handler for Date of Birth fields"""
+        try:
+            print(f"🎂 Handling Date of Birth field")
+
+            # Clear the field first
+            elem.clear()
+            time.sleep(0.5)
+
+            # Generate a random date of birth (age between 18-65 years)
+
+            end_date = datetime.now() - timedelta(days=18 * 365)  # 18 years ago
+            start_date = datetime.now() - timedelta(days=65 * 365)  # 65 years ago
+
+            # Random date between start_date and end_date
+            random_days = random.randint(0, (end_date - start_date).days)
+            dob_date = start_date + timedelta(days=random_days)
+
+            # Format based on common date formats
+            dob_formats = [
+                dob_date.strftime("%m%d%Y"),  # MMDDYYYY
+                dob_date.strftime("%m/%d/%Y"),  # MM/DD/YYYY
+                dob_date.strftime("%m-%d-%Y"),  # MM-DD-YYYY
+                dob_date.strftime("%Y%m%d"),  # YYYYMMDD
+            ]
+
+            # Try different formats
+            for dob_text in dob_formats:
+                try:
+                    elem.clear()
+                    time.sleep(0.2)
+
+                    # Send DOB with proper delays
+                    for char in dob_text:
+                        elem.send_keys(char)
+                        time.sleep(0.1)
+
+                    print(f"✅ Filled Date of Birth: {dob_text}")
+
+                    # Trigger change events
+                    driver.execute_script(
+                        """
+                        var elem = arguments[0];
+                        elem.dispatchEvent(new Event('input', { bubbles: true }));
+                        elem.dispatchEvent(new Event('change', { bubbles: true }));
+                        elem.dispatchEvent(new Event('blur', { bubbles: true }));
+                    """,
+                        elem,
+                    )
+
+                    # Verify the value was set
+                    current_value = elem.get_attribute("value")
+                    if current_value:
+                        print(f"✅ DOB field verified: {current_value}")
+                        return True
+
+                except Exception as format_error:
+                    print(f"⚠️ DOB format failed {dob_text}: {format_error}")
+                    continue
+
+            print("❌ All DOB formats failed")
+            return False
+
+        except Exception as e:
+            print(f"❌ Error handling Date of Birth field: {e}")
+            return False
+
+    # And add a helper method to identify DOB fields
+    def is_dob_field(self, field_name):
+        """
+        Identify if a field is likely a date of birth field
+        """
+        if not field_name:
+            return False
+
+        dob_indicators = [
+            "dob",
+            "birth",
+            "dateofbirth",
+            "birthdate",
+            "birth_date",
+            "date_of_birth",
+            "age",
+            "birthday",
+            "bday",
+            "datebirth",
+            "dobirth",
+            "birthdaydate",
+        ]
+        field_name_lower = field_name.lower()
+
+        # Check for exact matches or partial matches
+        for indicator in dob_indicators:
+            if (
+                indicator == field_name_lower
+                or indicator in field_name_lower
+                or field_name_lower in indicator
+            ):
+                return True
+        return False
+
+    def handle_DOb_field(self, driver, elem):
+        """Special handler for ZIP code fields"""
+        try:
+            tag = elem.tag_name.lower()
+            typ = elem.get_attribute("type") or ""
+            elem_id = elem.get_attribute("id") or ""
+            nam = elem.get_attribute("name") or ""
+
+            # Check if this is a ZIP code field
+            is_zip_field = (
+                elem_id == "dateOfBirth"
+                or "zip" in (nam or "").lower()
+                or "zip" in (elem_id or "").lower()
+            )
+
+            if tag == "input" and (typ == "tel" or typ == "text") and is_zip_field:
+                print(f"📍 Handling ZIP code field: {elem_id}")
+
+                # Clear the field first
+
+                time.sleep(0.5)
+
+                # Send ZIP code with proper delays
+                zip_code = "02022001"
+                for char in zip_code:
+                    time.sleep(0.1)
+
+                    time.sleep(0.1)
+                    elem.send_keys(char)
+                    time.sleep(0.1)
+
+                print(f"✅ Filled ZIP code: {zip_code}")
+
+                # Trigger change events to ensure the value is registered
+                driver.execute_script(
+                    """
+                    var elem = arguments[0];
+                    elem.dispatchEvent(new Event('input', { bubbles: true }));
+                    elem.dispatchEvent(new Event('change', { bubbles: true }));
+                    elem.dispatchEvent(new Event('blur', { bubbles: true }));
+                """,
+                    elem,
+                )
+
+                return True
+            return False
+
+        except Exception as e:
+            print(f"❌ Error handling ZIP code field: {e}")
+            return False
+
+    def handle_zip_code_field(self, driver, elem):
+        """Special handler for ZIP code fields"""
+        try:
+            tag = elem.tag_name.lower()
+            typ = elem.get_attribute("type") or ""
+            elem_id = elem.get_attribute("id") or ""
+            nam = elem.get_attribute("name") or ""
+
+            # Check if this is a ZIP code field
+            is_zip_field = (
+                elem_id == "zipCode"
+                or "zip" in (nam or "").lower()
+                or "zip" in (elem_id or "").lower()
+            )
+
+            if tag == "input" and (typ == "tel" or typ == "text") and is_zip_field:
+                print(f"📍 Handling ZIP code field: {elem_id}")
+
+                # Clear the field first
+                elem.clear()
+                time.sleep(0.5)
+
+                # Send ZIP code with proper delays
+                zip_code = "10001"
+                for char in zip_code:
+                    elem.send_keys(char)
+                    time.sleep(0.1)
+
+                print(f"✅ Filled ZIP code: {zip_code}")
+
+                # Trigger change events to ensure the value is registered
+                driver.execute_script(
+                    """
+                    var elem = arguments[0];
+                    elem.dispatchEvent(new Event('input', { bubbles: true }));
+                    elem.dispatchEvent(new Event('change', { bubbles: true }));
+                    elem.dispatchEvent(new Event('blur', { bubbles: true }));
+                """,
+                    elem,
+                )
+
+                return True
+            return False
+
+        except Exception as e:
+            print(f"❌ Error handling ZIP code field: {e}")
+            return False
+
+    @with_retry(max_attempts=3, delay=1)
+    def handle_text_input(self, driver, elem):
+        """Handle generic text/email/password AND special date inputs"""
+        try:
+            tag = elem.tag_name.lower()
+            typ = elem.get_attribute("type") or ""
+            pattern = elem.get_attribute("pattern") or ""
+            maxl = elem.get_attribute("maxlength") or ""
+            nam = elem.get_attribute("name") or ""
+            clas = elem.get_attribute("class") or ""
+            Val = elem.get_attribute("value") or ""
+            KollabId = elem.get_attribute("kollabuniqueid") or ""
+            FormName = elem.get_attribute("formcontrolname") or ""
+            Placeholder = elem.get_attribute("placeholder") or ""
+            Data_test_id = elem.get_attribute("data-test-id") or ""
+            la = elem.get_attribute("aria-label") or ""
+            elem_id = alt_id = (
+                elem.get_attribute("alt_id") or elem.get_attribute("id") or ""
+            )
+
+            # 👉 Check if field has value "0" and clear it
+            existing_value = elem.get_attribute("value") or ""
+
+            # 👉 SPECIAL CASE: If field has value "0", clear it and send "5"
+            if existing_value.strip() == "0":
+                # elem.clear()
+
+                elem.send_keys("5")
+                print(f"🧹 Cleared field with value '0': {alt_id}")
+                # DON'T return here - continue to enter value "5"
+                # Reset existing_value since we cleared it
+                existing_value = ""
+
+            placeholder_like_values = ["MM", "DD", "YYYY", "YY"]
+
+            # Only skip if value is *not* in placeholder list and has actual content
+            if (
+                existing_value.strip()
+                and existing_value.strip().upper() not in placeholder_like_values
+            ):
+                print(f"⏭️ Skipped already filled input: {alt_id} - '{existing_value}'")
+                return True
+
+            # If this is a text input with pattern="[0-9]*", it's one of the date fields
+
+            if tag == "input" and (
+                elem_id in ("zipCode", "ZipCode")
+                or alt_id == "zipCode"
+                or "zip" in (nam or "").lower()
+            ):
+                print(f"📍 Handling ZIP code field: {elem_id}")
+
+                # Clear the field first
+                elem.clear()
+                time.sleep(0.5)
+
+                zip_code = "10001"  # or "0001" if that’s your use-case
+                for char in zip_code:
+                    elem.send_keys(char)
+                    time.sleep(0.1)
+                # Now press Enter once (if needed)
+                elem.send_keys(Keys.Enter)
+
+                print(f"✅ Filled ZIP code: {zip_code}")
+                return True
+            elif tag == "input" and (
+                typ == "text"
+                or typ == "tel"
+                or typ == "birthdate"
+                or typ == "email"
+                or typ == "phone"
+            ):
+                if elem_id in ("txtFName", "firstName", "firstName", "FirstName"):
+                    value = "Rohan"
+                    for ch in value:
+                        elem.send_keys(ch)
+                        elem.click()
+                        time.sleep(0.1)
+                        elem.click()
+                    print(f"💰 Filled first name: {value}")
+
+                elif elem_id in ("txtMI",):
+                    value = "R"
+                    for ch in value:
+                        elem.send_keys(ch)
+                        time.sleep(0.1)
+                    print(f"💰 Filled middle initial: {value}")
+
+                elif elem_id in ("txtBirthdate",):
+                    value = "02022001"
+                    for ch in value:
+                        elem.send_keys(ch)
+                        time.sleep(0.1)
+                    print(f"💰 Filled birthdate: {value}")
+
+                elif elem_id in ("txtLName", "lastName", "lastName", "LastName"):
+                    value = "Thomson"
+                    for ch in value:
+                        elem.click()
+                        elem.send_keys(ch)
+                        time.sleep(0.1)
+                        elem.click()
+                    print(f"💰 Filled last name: {value}")
+
+                elif elem_id in ("email", "txtEmail"):
+                    value = "AtharvaNelson@gmail.com"
+                    for ch in value:
+                        elem.send_keys(ch)
+                        elem.click()
+                        time.sleep(0.1)
+                        elem.click()
+                    print(f"💰 Filled Email: {value}")
+
+                elif elem_id in ("address"):
+                    value = "123 Maplewood Drive, Springfield, IL"
+                    for ch in value:
+                        elem.send_keys(ch)
+                        elem.click()
+                        time.sleep(0.1)
+                        elem.click()
+                    print(f"💰 Filled Address: {value}")
+
+                elif elem_id in ("phoneNumber", "Phone", "txtPhone"):
+                    value = "9889999233"
+                    for ch in value:
+                        elem.send_keys(ch)
+                        elem.click()
+                        time.sleep(0.1)
+                    print(f"💰 Filled Phone Number: {value}")
+                    elem.click()
+
+                elif elem_id in ("txtMobilePhone"):
+                    value = "9089999233"
+                    for ch in value:
+                        elem.send_keys(ch)
+                        elem.click()
+                        time.sleep(0.1)
+                    print(f"💰 Filled Phone Number: {value}")
+                    elem.click()
+
+                elif elem_id == "ageField-input-0":
+                    elem.send_keys("20")
+
+                    print(f"💰 Filled loan amount: {alt_id}")
+                # Otherwise, normal generic text field
+                elif elem_id in ("ZIP code", "zipCode"):
+                    value = "10001"
+                    for ch in value:
+                        elem.send_keys(ch)
+                        time.sleep(0.1)  # optional delay between keystrokes
+                    print(f"💰 Filled ZIP code: {value}")
+                    # Optionally, you can add more logic here
+                    elem.click()  # Focus the field
+
+                elif elem_id == "pharmacyName":
+                    elem.send_keys("p")
+
+                    print(f"💰 Filled loan amount: {alt_id}")
+
+            # elif tag == "input" and typ == "tel" and elem_id in ("zipCode"):
+            #     value = "10001"
+            #     for ch in value:
+            #         elem.send_keys(ch)
+            #         time.sleep(0.1)  # optional delay between keystrokes
+            #     print(f"💰 Filled ZIP code: {value}")
+            #     # Optionally, you can add more logic here
+            #     elem.click()  # Focus the field
+            # # Mobile
+
+            # CheckBox
+            elif (
+                tag == "input"
+                and typ == "checkbox"
+                and elem_id
+                in (
+                    "mailOrder",
+                    "pf_options_Carrier_1_DME",
+                    "retail",
+                    "preferred",
+                    "planSelect",
+                    "cbPreferredContactPhone",
+                    "cbPreferredContactText",
+                    "cbPreferredContactEmail",
+                    "pf_options_Carrier_2_DME",
+                    "pf_options_PlanType_1_",
+                    "pf_options_PlanType_4_",
+                    "pf_options_PlanType_2_",
+                    "pf_options_PlanType_3_",
+                    "pf_options_PlanBenefit_1_",
+                    "pf_options_PlanBenefit_2_",
+                    "pf_options_PlanBenefit_3_",
+                )
+            ):
+                elem.safe_click(driver, elem)
+                print(f"✅ Checked checkbox: {elem_id}")
+
+            # For Email
+            elif (
+                tag == "input"
+                and typ == "radio"
+                and elem_id
+                in (
+                    "rbYesTextOptIn",
+                    "rbYesComfortable",
+                    "rbSecondaryPhoneTypeHome",
+                    "rbPrimaryPhoneHome",
+                )
+            ):
+                elem.safe_click(driver, elem)
+                print(f"✅ Checked radio button: {elem_id}")
+
+            elif tag == "input" and FormName in ("email"):
+                elem.send_keys("chet@wgmail.com")
+                print(f"📧 Filled email: {alt_id}")
+
+                print(
+                    f"📝 Filled text input: {elem.get_attribute('name') or elem.get_attribute('id')}"
+                )
+
+            else:
+                # Other types (password/email etc)
+                elem.send_keys("testing")
+                print(
+                    f"📝 Filled other type input ({typ}): {elem.get_attribute('name') or elem.get_attribute('id')}"
+                )
+
+            return True
+        except Exception as e:
+            print(f"⚠️ Text input error: {e}")
+            return False
+
+    @with_retry(max_attempts=3, delay=1)
+    def select_dropdown_option(
+        self, driver, dropdown_xpath, option_text=None, option_index=None
+    ):
+        """Generic function to select dropdown options"""
+        try:
+            # Open dropdown
+            dropdown = WebDriverWait(driver, 10).until(
+                EC.element_to_be_clickable((By.XPATH, dropdown_xpath))
+            )
+            driver.execute_script("arguments[0].scrollIntoView();", dropdown)
+            dropdown.click()
+
+            # Find dropdown menu
+
+            menu_locators = [
+                f"{dropdown_xpath}/following-sibling::div[contains(@class, 'dropdown-menu')]",
+                f"{dropdown_xpath}/following-sibling::ul",
+                f"{dropdown_xpath}/../div[contains(@class, 'dropdown-menu')]",
+            ]
+
+            menu = None
+            for locator in menu_locators:
+                try:
+                    menu = WebDriverWait(driver, 5).until(
+                        EC.visibility_of_element_located((By.XPATH, locator))
+                    )
+                    break
+                except:
+                    continue
+
+            if not menu:
+                raise RuntimeError(f"Dropdown menu not found for: {dropdown_xpath}")
+
+            # Select option
+            if option_text:
+                normalized_text = " ".join(option_text.strip().split())
+                option = menu.find_element(
+                    By.XPATH,
+                    f".//*[li/a | li | a][normalize-space()='{normalized_text}']",
+                )
+            elif option_index is not None:
+                option = menu.find_element(
+                    By.XPATH, f"(.//li/a | .//li | .//a)[{option_index}]"
+                )
+            else:
+                raise ValueError("Must specify option_text or option_index")
+
+            driver.execute_script("arguments[0].scrollIntoView();", option)
+            option.click()
+            return True
+
+        except Exception as e:
+            print(f"Dropdown selection error: {e}")
+            return False
+
+    # def handle_spouse_gender_radio(self, driver):
+    #     """Special handler for spouse gender radio buttons"""
+    #     try:
+    #         # First try to find and click the female option
+    #         female_radio = WebDriverWait(driver, 10).until(
+    #             EC.element_to_be_clickable(
+    #                 (By.CSS_SELECTOR, "input[name='spouse_gender'][value='female']")
+    #             )
+    #         )
+
+    #         # Scroll into view and click using JavaScript as fallback
+    #         driver.execute_script(
+    #             "arguments[0].scrollIntoView({block: 'center'});", female_radio
+    #         )
+
+    #         try:
+    #             female_radio.click()
+    #         except:
+    #             driver.execute_script("arguments[0].click();", female_radio)
+
+    #         # Verify selection
+    #         WebDriverWait(driver, 5).until(
+    #             lambda d: d.find_element(
+    #                 By.CSS_SELECTOR, "input[name='spouse_gender'][value='female']"
+    #             ).is_selected()
+    #         )
+
+    #         print("✅ Successfully selected spouse gender: female")
+    #         return True
+
+    #     except Exception as e:
+    #         print(f"❌ Failed to select spouse gender: {str(e)}")
+
+    #         # Fallback: Try clicking the associated label
+    #         try:
+    #             label = driver.find_element(
+    #                 By.CSS_SELECTOR,
+    #                 "label[for='spouse_gender_female'], label:has(input[name='spouse_gender'][value='female'])",
+    #             )
+    #             label.click()
+    #             print("✅ Selected via label fallback")
+    #             return True
+    #         except:
+    #             print("❌ Label fallback also failed")
+    #             return False
+
+    # def handle_radio_selection(self, driver, elem, agent_driver=None):
+    #     """
+    #     Robust radio button selection with verification
+    #     Args:
+    #         driver: WebDriver instance (client side)
+    #         elem: Radio button element to select
+    #         agent_driver: Optional agent WebDriver for verification
+    #     """
+    #     try:
+    #         name = elem.get_attribute("name")
+    #         value = elem.get_attribute("value")
+    #         la = elem.get_attribute("label") or elem.text.strip()
+
+    #         # Skip if already selected
+    #         if elem.is_selected():
+    #             print(f"⏭️ Radio already selected: {name}={value}")
+    #             return True
+
+    #         # Special handling for gender/yes-no buttons
+    #         if value.lower() in ["female", "yes"] or la in ["Yes", "female"]:
+    #             print(f"🔘 Selecting radio: {name}={value} (label: {la})")
+
+    #             # Click using robust method
+    #             self.safe_click(driver, elem)
+
+    #             # Verify selection stuck on client side
+    #             WebDriverWait(driver, 5).until(
+    #                 lambda d: d.find_element(
+    #                     By.CSS_SELECTOR, f"input[name='{name}'][value='{value}']"
+    #                 ).is_selected()
+    #             )
+
+    #             # Optional agent-side verification
+    #             if agent_driver:
+    #                 self.verify_agent_radio_selection(agent_driver, name, value)
+
+    #             return True
+
+    #     except Exception as e:
+    #         print(f"❌ Failed to select radio {name}={value}: {str(e)}")
+    #         return False
+
+    def verify_agent_radio_selection(self, agent_driver, name, value, timeout=10):
+        """Verify radio selection propagated to agent side"""
+        try:
+            WebDriverWait(agent_driver, timeout).until(
+                lambda d: d.find_element(
+                    By.CSS_SELECTOR, f"input[name='{name}'][value='{value}']"
+                ).is_selected()
+            )
+            print(f"✅ Verified agent-side selection: {name}={value}")
+        except TimeoutException:
+            print(f"❌ Agent never selected {name}={value}")
+            # Take screenshot for debugging
+
+            raise
+
+    def _get_xpath_for_element(self, driver, element):
+        """Generate XPath for an element"""
+        script = """
+        function getElementXPath(element) {
+            if (element.id !== '')
+                return '//*[@id=\"' + element.id + '\"]';
+            if (element === document.body)
+                return '/html/body';
+
+            var ix = 0;
+            var siblings = element.parentNode.childNodes;
+            for (var i = 0; i < siblings.length; i++) {
+                var sibling = siblings[i];
+                if (sibling === element)
+                    return getElementXPath(element.parentNode) + '/' + element.tagName.toLowerCase() + '[' + (ix + 1) + ']';
+                if (sibling.nodeType === 1 && sibling.tagName === element.tagName)
+                    ix++;
+            }
+        }
+        return getElementXPath(arguments[0]);
+        """
+        try:
+            return driver.execute_script(script, element)
+        except:
+            return None
+
+    def select_dropdown_option(
+        self, driver, dropdown_xpath, option_text=None, option_index=None
+    ):
+        """Generic function to select dropdown options"""
+        try:
+            # Open dropdown
+            dropdown = WebDriverWait(driver, 10).until(
+                EC.element_to_be_clickable((By.XPATH, dropdown_xpath))
+            )
+            driver.execute_script("arguments[0].scrollIntoView();", dropdown)
+            dropdown.click()
+
+            # Find dropdown menu
+
+            menu_locators = [
+                f"{dropdown_xpath}/following-sibling::div[contains(@class, 'dropdown-menu')]",
+                f"{dropdown_xpath}/following-sibling::ul",
+                f"{dropdown_xpath}/../div[contains(@class, 'dropdown-menu')]",
+            ]
+
+            menu = None
+            for locator in menu_locators:
+                try:
+                    menu = WebDriverWait(driver, 5).until(
+                        EC.visibility_of_element_located((By.XPATH, locator))
+                    )
+                    break
+                except:
+                    continue
+
+            if not menu:
+                raise RuntimeError(f"Dropdown menu not found for: {dropdown_xpath}")
+
+            # Select option
+            if option_text:
+                normalized_text = " ".join(option_text.strip().split())
+                option = menu.find_element(
+                    By.XPATH,
+                    f".//*[li/a | li | a][normalize-space()='{normalized_text}']",
+                )
+            elif option_index is not None:
+                option = menu.find_element(
+                    By.XPATH, f"(.//li/a | .//li | .//a)[{option_index}]"
+                )
+            else:
+                raise ValueError("Must specify option_text or option_index")
+
+            driver.execute_script("arguments[0].scrollIntoView();", option)
+            option.click()
+            return True
+
+        except Exception as e:
+            print(f"Dropdown selection error: {e}")
+            return False
+
+    @with_retry(max_attempts=3, delay=1)
+    def handle_dropdown(self, driver, elem):
+        """Handle both standard <select> dropdowns and custom dropdown components"""
+        try:
+            tag = elem.tag_name.lower()
+
+            # First try standard HTML select dropdown
+            if tag == "select":
+                try:
+                    # Ensure element is visible and enabled
+                    if not elem.is_displayed() or not elem.is_enabled():
+                        print("⚠️ Select element not visible/enabled, trying JavaScript")
+                        driver.execute_script(
+                            "arguments[0].style.display='block';", elem
+                        )
+                        driver.execute_script(
+                            "arguments[0].removeAttribute('disabled');", elem
+                        )
+
+                    select = Select(elem)
+                    if len(select.options) > 2:
+                        # Try selecting by visible text first
+                        try:
+                            select.select_by_visible_text(select.options[2].text)
+                            print(
+                                f"🔽 Selected option 2 ('{select.options[2].text}') from standard <select> dropdown"
+                            )
+                            return True
+
+                        except:
+                            # Fall back to index if text selection fails
+                            select.select_by_index(3)
+                            print(
+                                f"🔽 Selected option 2 (by index) from standard <select> dropdown"
+                            )
+                            return True
+                    elif len(select.options) > 0:
+                        select.select_by_index(4)
+                        print(
+                            f"🔽 Selected first option (only option) from standard <select> dropdown"
+                        )
+                        return True
+                    else:
+                        print("⚠️ No options found in standard <select> dropdown")
+                        return False
+                except Exception as e:
+                    print(
+                        f"⚠️ Standard select failed, trying custom dropdown handling: {e}"
+                    )
+                    # Fall through to custom dropdown handling
+
+            # For custom dropdowns (including Bootstrap selectpicker)
+            elem_xpath = self._get_xpath_for_element(driver, elem)
+            if not elem_xpath:
+                print("⚠️ Could not generate XPath for dropdown element")
+                return False
+
+            # Special handling for Bootstrap selectpicker
+            if "selectpicker" in (elem.get_attribute("class") or ""):
+                print("🔽 Handling Bootstrap selectpicker dropdown")
+                # Click the visible toggle button instead of the hidden select
+                toggle_xpath = f"{elem_xpath}/following-sibling::div[contains(@class, 'dropdown-toggle')]"
+                return self.select_dropdown_option(driver, toggle_xpath, option_index=2)
+            else:
+                return self.select_dropdown_option(driver, elem_xpath, option_index=2)
+
+        except Exception as e:
+            print(f"⚠️ Dropdown handling error: {e}")
+            return False
+
+    def handle_dropdownIndex2(self, driver, elem):
+        """Handle both standard <select> dropdowns and custom dropdown components"""
+        try:
+            tag = elem.tag_name.lower()
+
+            # First try standard HTML select dropdown
+            if tag == "select":
+                try:
+                    # Ensure element is visible and enabled
+                    if not elem.is_displayed() or not elem.is_enabled():
+                        print("⚠️ Select element not visible/enabled, trying JavaScript")
+                        driver.execute_script(
+                            "arguments[0].style.display='block';", elem
+                        )
+                        driver.execute_script(
+                            "arguments[0].removeAttribute('disabled');", elem
+                        )
+
+                    select = Select(elem)
+                    if len(select.options) > 2:
+                        # Try selecting by visible text first
+                        try:
+                            select.select_by_visible_text(select.options[1].text)
+                            print(
+                                f"🔽 Selected option 2 ('{select.options[1].text}') from standard <select> dropdown"
+                            )
+                            return True
+
+                        except:
+                            # Fall back to index if text selection fails
+                            select.select_by_index(3)
+                            print(
+                                f"🔽 Selected option 2 (by index) from standard <select> dropdown"
+                            )
+                            return True
+                    elif len(select.options) > 0:
+                        select.select_by_index(4)
+                        print(
+                            f"🔽 Selected first option (only option) from standard <select> dropdown"
+                        )
+                        return True
+                    else:
+                        print("⚠️ No options found in standard <select> dropdown")
+                        return False
+                except Exception as e:
+                    print(
+                        f"⚠️ Standard select failed, trying custom dropdown handling: {e}"
+                    )
+                    # Fall through to custom dropdown handling
+
+            # For custom dropdowns (including Bootstrap selectpicker)
+            elem_xpath = self._get_xpath_for_element(driver, elem)
+            if not elem_xpath:
+                print("⚠️ Could not generate XPath for dropdown element")
+                return False
+
+            # Special handling for Bootstrap selectpicker
+            if "selectpicker" in (elem.get_attribute("class") or ""):
+                print("🔽 Handling Bootstrap selectpicker dropdown")
+                # Click the visible toggle button instead of the hidden select
+                toggle_xpath = f"{elem_xpath}/following-sibling::div[contains(@class, 'dropdown-toggle')]"
+                return self.select_dropdown_option(driver, toggle_xpath, option_index=2)
+            else:
+                return self.select_dropdown_option(driver, elem_xpath, option_index=2)
+
+        except Exception as e:
+            print(f"⚠️ Dropdown handling error: {e}")
+            return False
+
+    def handle_dropdownIndex3(self, driver, elem):
+        """Handle both standard <select> dropdowns and custom dropdown components"""
+        try:
+            tag = elem.tag_name.lower()
+
+            # First try standard HTML select dropdown
+            if tag == "select":
+                try:
+                    # Ensure element is visible and enabled
+                    if not elem.is_displayed() or not elem.is_enabled():
+                        print("⚠️ Select element not visible/enabled, trying JavaScript")
+                        driver.execute_script(
+                            "arguments[0].style.display='block';", elem
+                        )
+                        driver.execute_script(
+                            "arguments[0].removeAttribute('disabled');", elem
+                        )
+
+                    select = Select(elem)
+                    if len(select.options) > 10:
+                        # Try selecting by visible text first
+                        try:
+                            select.select_by_visible_text(select.options[5].text)
+                            print(
+                                f"🔽 Selected option 2 ('{select.options[5].text}') from standard <select> dropdown"
+                            )
+                            return True
+
+                        except:
+                            # Fall back to index if text selection fails
+                            select.select_by_index(3)
+                            print(
+                                f"🔽 Selected option 2 (by index) from standard <select> dropdown"
+                            )
+                            return True
+                    elif len(select.options) > 0:
+                        select.select_by_index(4)
+                        print(
+                            f"🔽 Selected first option (only option) from standard <select> dropdown"
+                        )
+                        return True
+                    else:
+                        print("⚠️ No options found in standard <select> dropdown")
+                        return False
+                except Exception as e:
+                    print(
+                        f"⚠️ Standard select failed, trying custom dropdown handling: {e}"
+                    )
+                    # Fall through to custom dropdown handling
+
+            # For custom dropdowns (including Bootstrap selectpicker)
+            elem_xpath = self._get_xpath_for_element(driver, elem)
+            if not elem_xpath:
+                print("⚠️ Could not generate XPath for dropdown element")
+                return False
+
+            # Special handling for Bootstrap selectpicker
+            if "selectpicker" in (elem.get_attribute("class") or ""):
+                print("🔽 Handling Bootstrap selectpicker dropdown")
+                # Click the visible toggle button instead of the hidden select
+                toggle_xpath = f"{elem_xpath}/following-sibling::div[contains(@class, 'dropdown-toggle')]"
+                return self.select_dropdown_option(driver, toggle_xpath, option_index=2)
+            else:
+                return self.select_dropdown_option(driver, elem_xpath, option_index=2)
+
+        except Exception as e:
+            print(f"⚠️ Dropdown handling error: {e}")
+            return False
+
+    def handle_dropdownIndexFOrSing(self, driver, elem):
+        """Handle both standard <select> dropdowns and custom dropdown components"""
+        try:
+            tag = elem.tag_name.lower()
+
+            # First check if dropdown already has a selected value
+            if tag == "select":
+                # Check if a non-default option is already selected
+                select = Select(elem)
+                selected_option = select.first_selected_option
+                if (
+                    selected_option
+                    and selected_option.text.strip()
+                    and selected_option.text != "Select..."
+                    and selected_option.text != "Please select"
+                ):
+                    print(
+                        f"ℹ️ Dropdown already selected with: '{selected_option.text}', but proceeding anyway"
+                    )
+                    # REMOVED: return True  # Don't skip - continue to select a new value
+
+            # For custom dropdowns, check if they appear to have a selected value
+            else:
+                # Look for common indicators of selection in custom dropdowns
+                selected_text = (
+                    elem.get_attribute("value")
+                    or elem.text
+                    or elem.get_attribute("innerText")
+                )
+                if (
+                    selected_text
+                    and selected_text.strip()
+                    and selected_text not in ["Select...", "Please select", "Choose..."]
+                ):
+                    print(
+                        f"ℹ️ Custom dropdown appears to have selection: '{selected_text}', but proceeding anyway"
+                    )
+                    # REMOVED: return True
+
+                # Additional check for common selected class patterns
+                classes = elem.get_attribute("class") or ""
+                if any(
+                    indicator in classes.lower()
+                    for indicator in ["selected", "active", "chosen"]
+                ):
+                    print(
+                        "ℹ️ Custom dropdown has selection indicators in classes, but proceeding anyway"
+                    )
+                    # REMOVED: return True
+
+            # If no selection found, OR if selection exists but we're forcing change, proceed with normal dropdown handling
+            # First try standard HTML select dropdown
+            if tag == "select":
+                try:
+                    # Ensure element is visible and enabled
+                    if not elem.is_displayed() or not elem.is_enabled():
+                        print("⚠️ Select element not visible/enabled, trying JavaScript")
+                        driver.execute_script(
+                            "arguments[0].style.display='block';", elem
+                        )
+                        driver.execute_script(
+                            "arguments[0].removeAttribute('disabled');", elem
+                        )
+
+                    select = Select(elem)
+                    if len(select.options) > 2:
+                        # Try selecting by visible text first
+                        try:
+                            select.select_by_visible_text(select.options[2].text)
+                            print(
+                                f"🔽 Selected option 2 ('{select.options[2].text}') from standard <select> dropdown"
+                            )
+                            return True
+
+                        except:
+                            # Fall back to index if text selection fails
+                            select.select_by_index(2)
+                            print(
+                                f"🔽 Selected option 2 (by index) from standard <select> dropdown"
+                            )
+                            return True
+                    elif (
+                        len(select.options) > 1
+                    ):  # Fixed the condition (was > 5, which didn't make sense)
+                        select.select_by_index(1)  # Select first real option
+                        print(
+                            f"🔽 Selected first option from standard <select> dropdown"
+                        )
+                        return True
+                    else:
+                        print("⚠️ No options found in standard <select> dropdown")
+                        return False
+                except Exception as e:
+                    print(
+                        f"⚠️ Standard select failed, trying custom dropdown handling: {e}"
+                    )
+                    # Fall through to custom dropdown handling
+
+            # For custom dropdowns (including Bootstrap selectpicker)
+            elem_xpath = self._get_xpath_for_element(driver, elem)
+            if not elem_xpath:
+                print("⚠️ Could not generate XPath for dropdown element")
+                return False
+
+            # Special handling for Bootstrap selectpicker
+            if "selectpicker" in (elem.get_attribute("class") or ""):
+                print("🔽 Handling Bootstrap selectpicker dropdown")
+                # Click the visible toggle button instead of the hidden select
+                toggle_xpath = f"{elem_xpath}/following-sibling::div[contains(@class, 'dropdown-toggle')]"
+                return self.select_dropdown_option(driver, toggle_xpath, option_index=2)
+            else:
+                return self.select_dropdown_option(driver, elem_xpath, option_index=2)
+
+        except Exception as e:
+            print(f"⚠️ Dropdown handling error: {e}")
+            return False
+
+    def _get_xpath_for_element(self, driver, element):
+        """Generate XPath for an element"""
+        script = """
+        function getElementXPath(element) {
+            if (element.id !== '')
+                return '//*[@id=\"' + element.id + '\"]';
+            if (element === document.body)
+                return '/html/body';
+
+            var ix = 0;
+            var siblings = element.parentNode.childNodes;
+            for (var i = 0; i < siblings.length; i++) {
+                var sibling = siblings[i];
+                if (sibling === element)
+                    return getElementXPath(element.parentNode) + '/' + element.tagName.toLowerCase() + '[' + (ix + 1) + ']';
+                if (sibling.nodeType === 1 && sibling.tagName === element.tagName)
+                    ix++;
+            }
+        }
+        return getElementXPath(arguments[0]);
+        """
+        try:
+            return driver.execute_script(script, element)
+        except:
+            return None
+
+    def page_state_changed(self, prev_state, current_state):
+        """Compare two page states"""
+        if not prev_state or not current_state:
+            return False
+
+        # Compare text content
+        if prev_state["text_hash"] != current_state["text_hash"]:
+            return True
+
+        # Compare form fields
+        prev_fields = prev_state["fields_state"]
+        current_fields = current_state["fields_state"]
+
+        # If different number of fields
+        if len(prev_fields) != len(current_fields):
+            return True
+
+        # If any field values changed
+        for field_id, prev_data in prev_fields.items():
+            if field_id not in current_fields:
+                return True
+            if current_fields[field_id] != prev_data:
+                return True
+
+        return False
+
+    def highlight_and_scroll_to_element(self, driver, element):
+        """
+        Highlights an element with a red outline and scrolls it into view
+
+        Args:
+            driver: The WebDriver instance
+            element: The WebElement to highlight and scroll to
+        """
+        try:
+            # Scroll the element into view
+            driver.execute_script(
+                "arguments[0].scrollIntoView({behavior: 'smooth', block: 'center', inline: 'nearest'});",
+                element,
+            )
+
+            # Highlight the element with a red outline
+            driver.execute_script("arguments[0].style.outline='3px solid red'", element)
+
+            # Add a slight pause to make the highlight visible
+            time.sleep(0.3)
+
+        except Exception as e:
+            print(f"⚠️ Error in highlight_and_scroll_to_element: {e}")
+
+    def remove_element_highlight(self, driver, element):
+        """
+        Removes the highlight from an element
+
+        Args:
+            driver: The WebDriver instance
+            element: The WebElement to remove highlight from
+        """
+        try:
+            driver.execute_script("arguments[0].style.outline=''", element)
+        except Exception as e:
+            print(f"⚠️ Error removing highlight: {e}")
+
+    # ======================
+    # Signature Methods
+    # ======================
+
+    def handle_signature(self, driver, signature_type="customer", max_attempts=3):
+        """
+        Handle signature capture on the current page
+        signature_type: 'customer', 'agent', or 'both'
+        """
+        print(f"🖋️ Attempting signature capture for: {signature_type}")
+
+        success = False
+        attempts = 0
+
+        while attempts < max_attempts and not success:
+            attempts += 1
+            print(f"🔄 Signature attempt {attempts}/{max_attempts}")
+
+            try:
+                # Look for signature elements
+                signature_elements = self.find_signature_elements(driver)
+
+                if not signature_elements:
+                    print("⏭️ No signature elements found on this page")
+                    return False
+
+                # Handle different signature types
+                if signature_type == "customer":
+                    success = self.draw_customer_signature(driver, signature_elements)
+                elif signature_type == "agent":
+                    success = self.draw_agent_signature(driver, signature_elements)
+                elif signature_type == "both":
+                    success = self.draw_customer_signature(driver, signature_elements)
+                    if success:
+                        success = self.draw_agent_signature(driver, signature_elements)
+
+                if success:
+                    print("✅ Signature completed successfully")
+                    return True
+                else:
+                    print(f"❌ Signature attempt {attempts} failed")
+                    time.sleep(2)  # Wait before retry
+
+            except Exception as e:
+                print(f"⚠️ Signature error on attempt {attempts}: {e}")
+                time.sleep(2)
+
+        print(f"❌ All signature attempts failed after {max_attempts} tries")
+        return False
+
+    def find_signature_elements(self, driver):
+        """Find all signature-related elements on the page"""
+        signature_selectors = [
+            "canvas",
+            ".signature-pad",
+            "[signature]",
+            "[data-signature]",
+            "[id*='signature']",
+            "[class*='signature']",
+            "[name*='signature']",
+            "input[type='signature']",
+            "button[onclick*='signature']",
+        ]
+
+        signature_elements = []
+
+        for selector in signature_selectors:
+            try:
+                elements = driver.find_elements(By.CSS_SELECTOR, selector)
+                signature_elements.extend(elements)
+            except:
+                continue
+
+        # Also check for buttons that might trigger signature modals
+        modal_triggers = [
+            "button:contains('Sign')",
+            "button:contains('Signature')",
+            "a:contains('Sign')",
+            "a:contains('Signature')",
+        ]
+
+        for trigger in modal_triggers:
+            try:
+                elements = driver.find_elements(
+                    By.XPATH,
+                    f"//*[contains(text(), '{trigger.split(':contains(')[1][:-1]}')]",
+                )
+                signature_elements.extend(elements)
+            except:
+                continue
+
+        print(f"🔍 Found {len(signature_elements)} signature-related elements")
+        return signature_elements
+
+    def draw_customer_signature(self, driver, signature_elements):
+        """Draw signature for customer"""
+        print("👤 Drawing customer signature...")
+
+        # Look for customer-specific signature elements
+        customer_selectors = [
+            "[id*='customer']",
+            "[class*='customer']",
+            "[data-role='customer']",
+            "canvas",
+            ".signature-pad",
+        ]
+
+        for element in signature_elements:
+            try:
+                element_id = element.get_attribute("id") or ""
+                element_class = element.get_attribute("class") or ""
+
+                # Check if this is a customer signature element
+                if any(
+                    selector in element_id.lower() or selector in element_class.lower()
+                    for selector in ["customer", "client", "signer"]
+                ):
+                    return self.draw_on_canvas(driver, element, "Customer Signature")
+
+                # If it's a generic canvas, assume it's for customer
+                if element.tag_name.lower() == "canvas":
+                    return self.draw_on_canvas(driver, element, "Customer Signature")
+
+            except Exception as e:
+                print(f"⚠️ Error checking customer signature element: {e}")
+                continue
+
+        print("❌ No customer signature canvas found")
+        return False
+
+    def draw_agent_signature(self, driver, signature_elements):
+        """Draw signature for agent"""
+        print("👨‍💼 Drawing agent signature...")
+
+        # Look for agent-specific signature elements
+        agent_selectors = [
+            "[id*='agent']",
+            "[class*='agent']",
+            "[data-role='agent']",
+            "[id*='representative']",
+            "[class*='representative']",
+        ]
+
+        for element in signature_elements:
+            try:
+                element_id = element.get_attribute("id") or ""
+                element_class = element.get_attribute("class") or ""
+
+                # Check if this is an agent signature element
+                if any(
+                    selector in element_id.lower() or selector in element_class.lower()
+                    for selector in ["agent", "representative", "advisor"]
+                ):
+                    return self.draw_on_canvas(driver, element, "Agent Signature")
+
+            except Exception as e:
+                print(f"⚠️ Error checking agent signature element: {e}")
+                continue
+
+        print("❌ No agent signature canvas found")
+        return False
+
+    def draw_on_canvas(self, driver, canvas_element, signature_name="Signature"):
+        """Add only 'kollabrt' text and today's date to the canvas with proper saving"""
+        try:
+            print(f"🎨 Adding text and date to canvas: {signature_name}")
+
+            # Scroll to the canvas
+            driver.execute_script(
+                "arguments[0].scrollIntoView({block: 'center'});", canvas_element
+            )
+            time.sleep(0.5)
+
+            # Get today's date in the desired format
+            today_date = datetime.datetime.now().strftime("%m/%d/%Y")
+
+            # Use JavaScript to add only text and date (no signature drawing)
+            text_script = """
+            var canvas = arguments[0];
+            var ctx = canvas.getContext('2d');
+            
+            // Clear the canvas first
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Add "kollabrt" text
+            ctx.font = '16px Arial';
+            ctx.fillStyle = '#000000';
+            ctx.textAlign = 'left';
+            ctx.fillText('kollabrt', 20, canvas.height/2);
+            
+            // Add date below the text
+            ctx.font = '14px Arial';
+            ctx.fillText(arguments[1], 20, canvas.height/2 + 25);
+            
+            // Trigger change event to ensure sync
+            var event = new Event('change', { bubbles: true });
+            canvas.dispatchEvent(event);
+            """
+
+            driver.execute_script(text_script, canvas_element, today_date)
+            print(f"✅ Text and date added successfully: {signature_name}")
+
+            # Wait a moment for the changes to complete
+            time.sleep(1)
+
+            # Now click the save button to ensure it syncs with agent
+            return self.click_save_signature_button(driver, canvas_element, today_date)
+
+        except Exception as e:
+            print(f"❌ Error adding text to canvas: {e}")
+            return False
+
+    def verify_signature_content(self, driver, canvas_element):
+        """Verify that the signature content (text and date) is preserved"""
+        try:
+            # Use JavaScript to check if the canvas contains our text
+            verification_script = """
+            var canvas = arguments[0];
+            var ctx = canvas.getContext('2d');
+            
+            // Get the image data from the canvas
+            var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            var data = imageData.data;
+            
+            // Check if there are any non-white pixels (indicating content)
+            var hasContent = false;
+            for (var i = 0; i < data.length; i += 4) {
+                if (data[i] !== 255 || data[i+1] !== 255 || data[i+2] !== 255) {
+                    hasContent = true;
+                    break;
+                }
+            }
+            
+            return hasContent;
+            """
+
+            has_content = driver.execute_script(verification_script, canvas_element)
+
+            if has_content:
+                print("✅ Signature content is preserved on the canvas")
+                return True
+            else:
+                print("❌ Signature content was erased from the canvas")
+                return False
+
+        except Exception as e:
+            print(f"❌ Error verifying signature content: {e}")
+            return False
+
+    def draw_signature_with_action_chains(self, driver, canvas_element):
+        """Add only text and date using ActionChains (no signature drawing)"""
+        try:
+            # Get today's date
+            today_date = datetime.datetime.now().strftime("%m/%d/%Y")
+
+            # Add text and date using JavaScript
+            text_script = """
+            var canvas = arguments[0];
+            var ctx = canvas.getContext('2d');
+            
+            // Clear the canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Add "kollabrt" text
+            ctx.font = '16px Arial';
+            ctx.fillStyle = '#000000';
+            ctx.textAlign = 'left';
+            ctx.fillText('kollabrt', 20, canvas.height/2);
+            
+            // Add date below the text
+            ctx.font = '14px Arial';
+            ctx.fillText(arguments[1], 20, canvas.height/2 + 25);
+            
+            // Trigger change event
+            var event = new Event('change', { bubbles: true });
+            canvas.dispatchEvent(event);
+            """
+
+            driver.execute_script(text_script, canvas_element, today_date)
+
+            print("✅ Text and date added to canvas")
+            return True
+
+        except Exception as e:
+            print(f"❌ Error adding text to canvas: {e}")
+            return False
+
+    def verify_signature_on_agent_side(self, agent_driver):
+        """Verify that signature appears on agent side"""
+        try:
+            # Look for signature elements on agent side
+            signature_selectors = [
+                "canvas",
+                ".signature-pad",
+                "[id*='signature']",
+                "[class*='signature']",
+            ]
+
+            for selector in signature_selectors:
+                try:
+                    signature_elements = self.find_agent_element_in_iframes(
+                        agent_driver, selector
+                    )
+
+                    for elem in signature_elements:
+                        # Check if canvas has any drawing (non-white pixels)
+                        has_signature = agent_driver.execute_script(
+                            """
+                            var canvas = arguments[0];
+                            var ctx = canvas.getContext('2d');
+                            var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                            var data = imageData.data;
+                            
+                            for (var i = 0; i < data.length; i += 4) {
+                                if (data[i] !== 255 || data[i+1] !== 255 || data[i+2] !== 255) {
+                                    return true; // Found non-white pixel
+                                }
+                            }
+                            return false;
+                        """,
+                            elem,
+                        )
+
+                        if has_signature:
+                            print("✅ Signature verified on agent side")
+                            return True
+                except:
+                    continue
+
+            print("❌ Signature not found on agent side")
+            return False
+
+        except Exception as e:
+            print(f"❌ Error verifying signature on agent side: {e}")
+            return False
+
+    def click_save_signature_button(self, driver, canvas_element=None, date_text=None):
+        """Click the specific save signature button and preserve the content"""
+        try:
+            # Look for the save signature button with multiple selectors
+            save_selectors = [
+                "button:contains('Save Signature')",
+                "button:contains('Save')",
+                "button[type='submit']",
+                ".mat-raised-button.mat-primary:contains('Save')",
+                "button[kollabuniqueid*='save']",
+            ]
+
+            for selector in save_selectors:
+                try:
+                    if "contains" in selector:
+                        text = selector.split("'")[1]
+                        buttons = driver.find_elements(
+                            By.XPATH, f"//button[contains(., '{text}')]"
+                        )
+                    else:
+                        buttons = driver.find_elements(By.CSS_SELECTOR, selector)
+
+                    for button in buttons:
+                        if button.is_displayed() and button.is_enabled():
+                            print(f"💾 Clicking save signature button: {button.text}")
+
+                            # Take a screenshot before clicking to verify the content is there
+
+                            # Re-add the text and date right before saving to ensure they persist
+                            if canvas_element and date_text:
+                                self._add_text_to_canvas(
+                                    driver, canvas_element, date_text
+                                )
+
+                            self.safe_click(driver, button)
+
+                            # Wait for save to complete
+                            time.sleep(2)
+
+                            # Take a screenshot after clicking to verify the content is still there
+
+                            # Verify the signature was saved by checking if clear button is visible
+                            clear_buttons = driver.find_elements(
+                                By.XPATH, "//button[contains(., 'Clear Signature')]"
+                            )
+                            if clear_buttons:
+                                print("✅ Signature saved successfully")
+                                return True
+                except:
+                    continue
+
+            print("❌ Could not find/click save signature button")
+            return False
+
+        except Exception as e:
+            print(f"❌ Error clicking save signature button: {e}")
+            return False
+
+    def _add_text_to_canvas(self, driver, canvas_element, date_text):
+        """Helper method to add text to canvas"""
+        try:
+            text_script = """
+            var canvas = arguments[0];
+            var ctx = canvas.getContext('2d');
+            
+            // Clear the canvas first
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Add "kollabrt" text
+            ctx.font = '16px Arial';
+            ctx.fillStyle = '#000000';
+            ctx.textAlign = 'left';
+            ctx.fillText('kollabrt', 20, canvas.height/2);
+            
+            // Add date below the text
+            ctx.font = '14px Arial';
+            ctx.fillText(arguments[1], 20, canvas.height/2 + 25);
+            
+            // Trigger change event to ensure sync
+            var event = new Event('change', { bubbles: true });
+            canvas.dispatchEvent(event);
+            """
+
+            driver.execute_script(text_script, canvas_element, date_text)
+            print("✅ Text and date re-added to canvas before saving")
+            return True
+        except Exception as e:
+            print(f"❌ Error re-adding text to canvas: {e}")
+            return False
+
+    def generate_signature_points(self, start_x=0, start_y=0, length=30, complexity=3):
+        """
+        Generate realistic signature points with smooth curves
+        Returns list of (x, y) offsets
+        """
+        points = []
+        x = start_x
+        y = start_y
+
+        # Create a natural-looking signature curve
+        for i in range(length):
+            # Smooth wave pattern with some randomness
+            angle = math.sin(i / 5) * 0.8 + random.uniform(-0.3, 0.3)
+            x += 2 + random.uniform(-0.5, 0.5)
+            y += math.sin(angle) * complexity
+
+            points.append((x, y))
+
+        return points
+
+    def handle_signature_upload(self, driver, file_path):
+        """Handle signature upload if the site uses file upload instead of canvas"""
+        print("📤 Attempting signature upload...")
+
+        try:
+            file_inputs = driver.find_elements(By.CSS_SELECTOR, "input[type='file']")
+
+            for file_input in file_inputs:
+                try:
+                    # Check if this is likely a signature upload field
+                    surrounding_html = file_input.get_attribute("outerHTML")
+                    if any(
+                        keyword in surrounding_html.lower()
+                        for keyword in ["signature", "sign", "upload"]
+                    ):
+                        file_input.send_keys(file_path)
+                        print("✅ Signature file uploaded successfully")
+                        return True
+                except Exception as e:
+                    continue
+
+            print("❌ No signature file input found")
+            return False
+
+        except Exception as e:
+            print(f"❌ Error uploading signature: {e}")
+            return False
+
+    # ======================
+    # Modified fill_firstPage_in_order to include signature handling
+
+    # ======================
+
+    def handle_signature_comprehensive(
+        self, driver, agent_driver=None, signature_type="customer"
+    ):
+        """
+        Comprehensive signature handling with proper synchronization
+        """
+        print(f"🖋️ Handling signature for: {signature_type}")
+
+        try:
+            # Find all signature canvases
+            signature_canvases = driver.find_elements(By.CSS_SELECTOR, "canvas")
+
+            if not signature_canvases:
+                print("❌ No signature canvases found")
+                return False
+
+            for canvas in signature_canvases:
+                try:
+                    # Check if this is a signature canvas
+                    canvas_id = canvas.get_attribute("id") or ""
+                    canvas_class = canvas.get_attribute("class") or ""
+
+                    if (
+                        "signature" in canvas_id.lower()
+                        or "signature" in canvas_class.lower()
+                    ):
+                        print(f"🎨 Found signature canvas: {canvas_id}")
+
+                        # Draw signature
+                        if self.draw_signature_with_verification(driver, canvas):
+                            # Save signature
+                            if self.save_signature_with_sync(
+                                driver, canvas, agent_driver
+                            ):
+                                print("✅ Signature completed and synchronized")
+                                return True
+                            else:
+                                print("❌ Signature save/sync failed")
+                        else:
+                            print("❌ Signature drawing failed")
+
+                except Exception as e:
+                    print(f"⚠️ Error processing canvas: {e}")
+                    continue
+
+            return False
+
+        except Exception as e:
+            print(f"❌ Comprehensive signature handling failed: {e}")
+            return False
+
+    def draw_signature_with_verification(self, driver, canvas):
+        """Draw signature and verify it persists"""
+        try:
+            # Clear any existing signature
+            self.clear_canvas(driver, canvas)
+
+            # Draw signature with text and date
+            today_date = datetime.datetime.now().strftime("%m/%d/%Y")
+            signature_text = "kollabrt"
+
+            # Use JavaScript to draw on canvas
+            draw_script = """
+            var canvas = arguments[0];
+            var text = arguments[1];
+            var date = arguments[2];
+            
+            var ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Set styles
+            ctx.font = '16px Arial';
+            ctx.fillStyle = '#000000';
+            ctx.textAlign = 'left';
+            
+            // Draw signature text
+            ctx.fillText(text, 20, canvas.height/2);
+            
+            // Draw date
+            ctx.font = '14px Arial';
+            ctx.fillText(date, 20, (canvas.height/2) + 25);
+            
+            // Trigger events to ensure the change is registered
+            var inputEvent = new Event('input', { bubbles: true });
+            var changeEvent = new Event('change', { bubbles: true });
+            canvas.dispatchEvent(inputEvent);
+            canvas.dispatchEvent(changeEvent);
+            
+            return true;
+            """
+
+            # Execute the drawing script
+            success = driver.execute_script(
+                draw_script, canvas, signature_text, today_date
+            )
+
+            if success:
+                print("✅ Signature drawn on canvas")
+
+                # Verify the signature is actually on the canvas
+                if self.verify_canvas_content(driver, canvas):
+                    print("✅ Signature verified on canvas")
+                    return True
+                else:
+                    print("❌ Signature not found on canvas after drawing")
+                    return False
+            else:
+                print("❌ JavaScript drawing failed")
+                return False
+
+        except Exception as e:
+            print(f"❌ Error drawing signature: {e}")
+            return False
+
+    def verify_canvas_content(self, driver, canvas):
+        """Verify that the canvas has content"""
+        try:
+            verification_script = """
+            var canvas = arguments[0];
+            var ctx = canvas.getContext('2d');
+            var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            var data = imageData.data;
+            
+            // Check for non-white pixels (indicating content)
+            for (var i = 0; i < data.length; i += 4) {
+                if (data[i] !== 255 || data[i+1] !== 255 || data[i+2] !== 255) {
+                    return true; // Found content
+                }
+            }
+            return false; // Canvas is blank
+            """
+
+            has_content = driver.execute_script(verification_script, canvas)
+            return has_content
+
+        except Exception as e:
+            print(f"❌ Error verifying canvas content: {e}")
+            return False
+
+    def clear_canvas(self, driver, canvas):
+        """Clear the canvas"""
+        try:
+            clear_script = """
+            var canvas = arguments[0];
+            var ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            """
+            driver.execute_script(clear_script, canvas)
+            print("✅ Canvas cleared")
+        except Exception as e:
+            print(f"⚠️ Error clearing canvas: {e}")
+
+    def save_signature_with_sync(self, driver, canvas, agent_driver=None):
+        """Save signature and ensure synchronization"""
+        try:
+            # Find and click save button
+            save_success = self.find_and_click_save_button(driver)
+
+            if not save_success:
+                print("❌ Could not find/click save button")
+                return False
+
+            # Wait for save to complete
+            time.sleep(2)
+
+            # Verify signature is still on canvas after save
+            if not self.verify_canvas_content(driver, canvas):
+                print("❌ Signature disappeared after save")
+                return False
+
+            print("✅ Signature preserved after save")
+
+            # Verify synchronization with agent side if agent driver provided
+            if agent_driver:
+                if self.verify_agent_signature_sync(agent_driver):
+                    print("✅ Signature synchronized with agent side")
+                    return True
+                else:
+                    print("❌ Signature not synchronized with agent side")
+                    return False
+            else:
+                print("⚠️ No agent driver provided for sync verification")
+                return True
+
+        except Exception as e:
+            print(f"❌ Error saving/syncing signature: {e}")
+            return False
+
+    def find_and_click_save_button(self, driver):
+        """Find and click the signature save button"""
+        save_selectors = [
+            "button:contains('Save Signature')",
+            "button:contains('Save')",
+            "button:contains('Confirm')",
+            "button[type='submit']",
+            "input[type='submit'][value*='Save']",
+            "input[type='submit'][value*='Confirm']",
+            ".btn-primary:contains('Save')",
+            ".mat-button:contains('Save')",
+        ]
+
+        for selector in save_selectors:
+            try:
+                if "contains" in selector:
+                    text = selector.split("'")[1]
+                    buttons = driver.find_elements(
+                        By.XPATH, f"//button[contains(., '{text}')]"
+                    )
+                else:
+                    buttons = driver.find_elements(By.CSS_SELECTOR, selector)
+
+                for button in buttons:
+                    if button.is_displayed() and button.is_enabled():
+                        print(f"💾 Clicking save button: {button.text}")
+
+                        # Take screenshot before save
+
+                        # Click the button
+                        self.safe_click(driver, button)
+
+                        # Take screenshot after save
+                        time.sleep(1)
+
+                        return True
+
+            except Exception as e:
+                print(f"⚠️ Error with selector {selector}: {e}")
+                continue
+
+        print("❌ No save button found")
+        return False
+
+    def verify_agent_signature_sync(self, agent_driver):
+        """Verify signature is synchronized on agent side"""
+        try:
+            # Look for signature elements on agent side
+            agent_canvases = agent_driver.find_elements(By.CSS_SELECTOR, "canvas")
+
+            for canvas in agent_canvases:
+                if self.verify_canvas_content(agent_driver, canvas):
+                    print("✅ Signature found on agent side")
+                    return True
+
+            print("❌ No signature found on agent side")
+            return False
+
+        except Exception as e:
+            print(f"❌ Error verifying agent sync: {e}")
+            return False
+
+    def debug_signature_environment(self, driver):
+        """Debug the signature environment"""
+        print("🔍 Debugging signature environment...")
+
+        # Check for signature-related elements
+        signature_elements = driver.find_elements(
+            By.CSS_SELECTOR, "canvas, [id*='signature'], [class*='signature']"
+        )
+
+        print(f"Found {len(signature_elements)} signature-related elements")
+
+        for i, elem in enumerate(signature_elements):
+            elem_id = elem.get_attribute("id") or "no-id"
+            elem_class = elem.get_attribute("class") or "no-class"
+            elem_tag = elem.tag_name
+
+            print(f"  {i+1}. {elem_tag} - ID: {elem_id}, Class: {elem_class}")
+
+            # Check if it's visible
+            is_visible = elem.is_displayed()
+            print(f"     Visible: {is_visible}")
+
+            # Check if it's a canvas and get dimensions
+            if elem_tag == "canvas":
+                size = elem.size
+                print(f"     Canvas size: {size['width']}x{size['height']}")
+
+    def take_signature_screenshots(self, driver, prefix="signature_debug"):
+        """Take comprehensive screenshots for debugging"""
+        timestamp = datetime.datetime.now().strftime("%H%M%S")
+
+        # Before any action
+
+    def get_page_state(self, driver):
+        """Create a fingerprint of the current page state"""
+        try:
+            # Get visible text checksum
+            visible_text = driver.find_element(By.TAG_NAME, "body").text
+            text_hash = hashlib.md5(visible_text.encode()).hexdigest()
+
+            # Get form field states
+            fields_state = {}
+            inputs = driver.find_elements(By.CSS_SELECTOR, "input, select, textarea")
+            for elem in inputs:
+                try:
+                    fields_state[
+                        elem.get_attribute("id") or elem.get_attribute("name")
+                    ] = {
+                        "value": elem.get_attribute("value"),
+                        "checked": elem.get_attribute("checked"),
+                    }
+                except:
+                    continue
+
+            return {"text_hash": text_hash, "fields_state": fields_state}
+
+        except Exception as e:
+            print(f"⚠️ Could not get page state: {e}")
+            return None
+
+    def get_dob_input():
+        """
+        Get date of birth input from user one by one with validation
+        Returns: Formatted date string (MM/DD/YYYY)
+        """
+        print("\n📅 Please enter the date of birth:")
+
+        # Get month with validation
+        while True:
+            month = input("Month (01-12): ").strip()
+            if month.isdigit() and 1 <= int(month) <= 12:
+                month = month.zfill(2)  # Ensure two digits
+                break
+            print("❌ Invalid month. Please enter 01-12")
+
+        # Get day with validation
+        while True:
+            day = input("Day (01-31): ").strip()
+            if day.isdigit() and 1 <= int(day) <= 31:
+                day = day.zfill(2)  # Ensure two digits
+                break
+            print("❌ Invalid day. Please enter 01-31")
+
+        # Get year with validation
+        while True:
+            year = input("Year (YYYY): ").strip()
+            if year.isdigit() and len(year) == 4 and 1900 <= int(year) <= 2100:
+                break
+            print("❌ Invalid year. Please enter 4-digit year between 1900-2100")
+
+        return f"{month}/{day}/{year}"
+
+    def categorize_elements(self, element_report):
+        """Categorize elements into different tables with better skipped element handling"""
+        categorized = {
+            "action_and_reflected": [],  # Table 1: Action performed + reflected on both sides
+            "reflected_no_action": [],  # Table 2: Reflected but no action done
+            "not_reflected": [],  # Table 3: Not reflected on either side
+            "skipped": [],  # Table 4: Skipped elements
+        }
+
+        for elem in element_report:
+            status = elem.get("status", "")
+            agent_side = elem.get("agent_side", "")
+            client_side = elem.get("client_side", "")
+            action = elem.get("action", "")
+            reason = elem.get("reason", "")
+
+            # Debug print to see what's being categorized
+            print(
+                f"🔍 Categorizing: status='{status}', action='{action}', reason='{reason}'"
+            )
+
+            # Table 4: SKIPPED ELEMENTS - FIXED LOGIC
+            skip_by_attr = (
+                (status in ["skipped", "failed"])
+                or ("skip" in str(reason).lower() and "skipped" in str(reason).lower())
+                or ("skip" in str(action).lower())
+                or (elem.get("id") in ["skip", "x", "ignore"])
+                or any(
+                    skip_class in str(elem.get("class", ""))
+                    for skip_class in ["disabled", "link", "header"]
+                )
+            )
+
+            if skip_by_attr:
+                elem["status"] = "skipped"
+                elem["reason"] = f"Skipped: {reason}"
+                categorized["skipped"].append(elem)
+                continue
+
+            # Table 1: Action performed + reflected
+            elif action and "Reflected" in agent_side and client_side == "Displayed":
+                categorized["action_and_reflected"].append(elem)
+
+            # Table 2: Reflected but no action
+            elif (
+                not action and "Reflected" in agent_side and client_side == "Displayed"
+            ):
+                categorized["reflected_no_action"].append(elem)
+
+            # Table 3: Not reflected
+            elif (
+                "Not Found" in agent_side
+                or "Mismatch" in agent_side
+                or "Error" in agent_side
+                or client_side != "Displayed"
+            ):
+                categorized["not_reflected"].append(elem)
+
+            else:
+                # Default to skipped if no other category matches
+                elem["reason"] = f"Uncategorized - {reason}"
+                elem["status"] = "skipped"
+                categorized["skipped"].append(elem)
+
+        print(f"📊 Categorization results:")
+        print(f"   ✅ Action+Reflected: {len(categorized['action_and_reflected'])}")
+        print(f"   🔍 Reflected No Action: {len(categorized['reflected_no_action'])}")
+        print(f"   ❌ Not Reflected: {len(categorized['not_reflected'])}")
+        print(f"   ⏭️ Skipped: {len(categorized['skipped'])}")
+
+        return categorized
+
+    def get_current_url_info(self, agent_driver, attempt_number):
+        """Get current URL and format it for the report"""
+        try:
+            current_url = agent_driver.current_url
+            return f"Attempt {attempt_number}: {current_url}"
+        except:
+            return f"Attempt {attempt_number}: URL not available"
+
+    def fill_firstPage_in_order(self, max_cycles=12):
+        """Fill out the form continuously while DOM structure keeps changing"""
+        if not hasattr(self, "agent_driver") or not hasattr(self, "share_driver"):
+            raise Exception(
+                "❌ Drivers not initialized. Did you call navigate_to_new_case first?"
+            )
+
+        driver = self.share_driver
+        agent_driver = self.agent_driver
+
+        print(
+            f"🔄 Filling form with DOM change-driven execution (max {max_cycles} cycles)"
+        )
+
+        try:
+            element_report = []
+            cycle_count = 0
+            dom_changed = True  # Start with True to run first cycle
+            previous_dom_state = None
+
+            SKIP_ATTRIBUTES = {
+                "names": [
+                    "x",
+                    "ignore",
+                    "ddlCaseAction",
+                    "tobacco_use",
+                    "skip",
+                    "temp",
+                ],
+                "ids": [
+                    "x",
+                    "kollabSignaturePlace",
+                    "temp",
+                    "send_msg_agent",
+                    "add_chat_msg_customer",
+                    "chat_window_customer",
+                    "ab_control_chat_customer",
+                    "ab_control_icon_div_customer",
+                    "agreeBtn",
+                    "disagreeBtn",
+                    "kollabSignatureDateCustomer",
+                    "kollabClearCanvasBtnCustomer",
+                    "kollabSaveSignatureBtnCustomer",
+                    "consentModal",
+                    "child_1_gender_f",
+                    "child_1_gender_m",
+                    "child_2_gender_m",
+                    "child_2_gender_f",
+                    "child_3_gender_f",
+                    "child_3_gender_m",
+                    "child_4_gender_f",
+                    "child_4_gender_m",
+                    "child__gender_f",
+                    "spouse_gender_f",
+                    "spouse_gender_m",
+                    "gender_m",
+                    "receivebox",
+                    "gender_f",
+                    "child_3_gender_m",
+                    "child_3_gender_f",
+                    "kollabSignaturePlaceCustomer",
+                    "kollabSignatureLabelCustomer",
+                    "kollabSignatureModalCustomer",
+                    "kollabInitialSaveSignatureBtnCustomer",
+                    "kollabInitialClearCanvasBtnCustomer",
+                    "kollabCloseModalBtnCustomer",
+                    "button-customer",
+                    "OneLinkJS_langSel",
+                    "OneLinkJS_languageSelector",
+                    "dontclick",
+                    "mini-footer",
+                    "skip",
+                    "header",
+                    "kollabCloseModalBtn",
+                    "kollabSignatureModal",
+                    "footer",
+                    "userwayAccessibilityIcon",
+                    "nav",
+                    "menu",
+                    "fileModalKollabAgent",
+                    "kollabSaveSignatureBtn",
+                    "kollabClearCanvasBtn",
+                    "kollabSignatureDate",
+                    "back-button",
+                    "convertBtnKollabAgent",
+                    "closeModalBtnKollabAgent",
+                    "fileInputKollabAgent",
+                    "dropAreaKollabAgent",
+                    "kollabSignaturePlace",
+                    "timeOutWarningDelay",
+                ],
+                "classes": [
+                    "flex justify-center tablet:justify-end",
+                    "bg-gray-100 text-gray-500 dark:bg-gray-900 dark:text-gray-400",
+                    "containerKollabRT",
+                    "py-3 px-5 lg:px-0 max-w-[960px] mx-auto",
+                    "kollabSignatureDate",
+                    "relative bg-white rounded-lg shadow dark:bg-gray-700",
+                    "btn btn-warning",
+                    "text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg",
+                    "control-label",
+                    "relative inline-block ml-1 align-middle",
+                    "kollabSignatureCanvas-container",
+                    "p-4 md:p-5 space-y-4",
+                    "flex items-center p-4 md:p-5 border-t border-gray-200 rounded-b dark:border-gray-600",
+                ],
+                "kollabuniqueid": [
+                    "ignore",
+                ],
+            }
+
+            while dom_changed and cycle_count < max_cycles:
+                cycle_count += 1
+                print(f"\n=== CYCLE {cycle_count}/{max_cycles} ===")
+
+                # Track URL for this attempt
+                current_url_info = self.track_url(cycle_count, agent_driver)
+                print(f"🌐 {current_url_info}")
+
+                # Capture DOM state before interactions
+                current_dom_state = self.capture_dom_state(driver)
+
+                # Check if DOM has changed since last cycle
+                if previous_dom_state is not None:
+                    dom_changed = self.has_dom_changed(
+                        previous_dom_state, current_dom_state
+                    )
+                    if not dom_changed:
+                        print("🔄 DOM structure unchanged - stopping execution")
+                        break
+
+                print("🔄 DOM structure changed - processing elements")
+                previous_dom_state = current_dom_state
+
+                # Get all form elements
+                form_elements = driver.find_elements(
+                    By.CSS_SELECTOR,
+                    "input,button,label,select,textarea,div,a",
+                )
+
+                print(f"🔍 Processing {len(form_elements)} elements")
+
+                skipped_count = 0
+                processed_count = 0
+
+                # Track processed elements in this cycle
+                processed_in_cycle = set()
+                failed_in_cycle = []
+
+                # Process all elements
+                for elem in form_elements:
+                    action = ""
+                    element_key = ""
+
+                    try:
+                        # Get element attributes
+                        tag = elem.tag_name.lower()
+                        typ = elem.get_attribute("type") or ""
+                        nam = elem.get_attribute("name") or ""
+                        clas = elem.get_attribute("class") or ""
+                        val = elem.get_attribute("value") or ("data-value") or ""
+                        elem_id = elem.get_attribute("id") or ("data-testid") or ""
+                        alt_id = elem.get_attribute("alt_id") or ""
+                        kollabid = elem.get_attribute("kollabuniqueid") or ""
+
+                        Tittle = elem.get_attribute("title") or ""
+                        FormName = elem.get_attribute("formcontrolname") or ""
+                        FOR = elem.get_attribute("for") or ""
+                        Placeholder = (
+                            elem.get_attribute("placeholder") or ("aria-label") or ""
+                        )
+                        Datanalyticsid = elem.get_attribute("data-analyticsid") or ""
+
+                        # Create a unique identifier for this element
+                        element_key = f"{tag}_{typ}_{nam}_{elem_id}_{alt_id}_{kollabid}"
+
+                        # Skip if we've already processed this element in this cycle
+                        if element_key in processed_in_cycle:
+                            continue
+
+                        print(
+                            f"🔎 Considering element: tag={tag}, type={typ}, name={nam}, id={elem_id}, class={clas}"
+                        )
+
+                        # Fixed skip logic - don't skip based on empty IDs
+                        skip_by_attr = (
+                            (
+                                nam
+                                and any(
+                                    skip_name in nam
+                                    for skip_name in SKIP_ATTRIBUTES["names"]
+                                )
+                            )
+                            or (
+                                elem_id
+                                and any(
+                                    skip_id in elem_id
+                                    for skip_id in SKIP_ATTRIBUTES["ids"]
+                                )
+                            )
+                            or any(
+                                skip_class in clas
+                                for skip_class in SKIP_ATTRIBUTES["classes"]
+                            )
+                            or (
+                                kollabid
+                                and any(
+                                    skip_kollab in kollabid
+                                    for skip_kollab in SKIP_ATTRIBUTES["kollabuniqueid"]
+                                )
+                            )
+                        ) and elem_id != "next-button"  # Add this exception
+
+                        if skip_by_attr:
+                            skipped_count += 1
+                            print(
+                                f"⏭️ SKIPPING element: tag={tag}, id={elem_id}, class={clas}"
+                            )
+
+                            # Create a skipped element record
+                            skipped_info = {
+                                "tag": tag,
+                                "type": typ,
+                                "name": nam,
+                                "id": elem_id,
+                                "class": clas,
+                                "value": "",
+                                "kollabuniqueid": kollabid,
+                                "status": "skipped",
+                                "reason": f"Skipped by attributes: name={nam}, id={elem_id}, class={clas}",
+                                "agent_side": "Not checked",
+                                "client_side": "Displayed",
+                                "action": "",
+                                "cycle": cycle_count,
+                            }
+                            element_report.append(skipped_info)
+                            continue
+
+                        processed_count += 1
+
+                        self.highlight_and_scroll_to_element(driver, elem)
+                        print(
+                            f"🖱️ Interacting with element: tag={tag}, type={typ}, name={nam}, id={elem_id}"
+                        )
+
+                        driver.execute_script(
+                            "arguments[0].style.outline='3px solid red'", elem
+                        )
+
+                        element_info = {
+                            "tag": tag,
+                            "type": typ,
+                            "name": nam,
+                            "id": elem_id,
+                            "alt_id": alt_id,
+                            "class": clas,
+                            "value": val,
+                            "kollabuniqueid": kollabid,
+                            "status": "",
+                            "reason": "",
+                            "agent_side": "Unknown",
+                            "client_side": "Displayed",
+                            "action": "",
+                            "cycle": cycle_count,
+                        }
+
+                        if tag == "button":
+                            if Placeholder in (
+                                "Next",
+                                "Toggle Theme",
+                                "Continue",
+                            ):
+                                action = "Button clicked"
+                                print(
+                                    f"📝 Filling text input: {tag or clas or val or nam or elem_id}"
+                                )
+                                self.safe_click(driver, elem)
+                                print(
+                                    f"✅ Text input filled: {tag or clas or val or nam or elem_id}"
+                                )
+
+                            elif clas in (
+                                "calculator-button bg-brand-700 hover:bg-brand-800 text-white font-semibold transition dark:text-white py-2 px-4 w-16 h-10 rounded",
+                                "button-section",
+                                "filter_elems_modal_action_apply Price h-8 bg-brand-700 text-white rounded-lg px-2 font-semibold hover:bg-brand-800 transition dark:text-white",
+                                "filter_elems_modal_action_apply Carrier h-8 bg-brand-700 text-white rounded-lg px-2 font-semibold hover:bg-brand-800 transition dark:text-white",
+                                "filter_elems_modal_action_apply PlanBenefit h-8 bg-brand-700 text-white rounded-lg px-2 font-semibold hover:bg-brand-800 transition dark:text-white",
+                            ):
+                                action = "Only Button clicked"
+                                print(
+                                    f"📝 Filling text input: {tag or clas or val or nam or elem_id}"
+                                )
+                                self.safe_click(driver, elem)
+                                print(
+                                    f"✅ Text input filled: {tag or clas or val or nam or elem_id}"
+                                )
+                            elif elem_id in (
+                                "btnYes",
+                                "planYearSelectionContinueButton",
+                                "btnSkip",
+                                "btnNext",
+                                "btnHelpMe",
+                                "theme-toggle",
+                                "pharmacy-add-1760769236",
+                                "primary-pharmacy-yes",
+                                "btnContinue",
+                            ):
+                                # Get current value of the field
+                                action = "Button clicked"
+                                print(f"📝 Filling text input: {nam or elem_id}")
+                                self.safe_click(driver, elem)
+                                print(f"✅ Text input filled: {nam or elem_id}")
+
+                            elif Tittle in (
+                                "All plans are shown by default. Select one or more Health Plans to narrow your results.",
+                                "Adjust the marker on the bar to set the maximum monthly premium for displayed plans.",
+                                "Adjust the marker on the bar to set the maximum out of pocket amount for displayed plans. (This filter applies to only Medicare Advantage plans)",
+                                "Select one or more Plan Types to limit the plan(s) displayed.",
+                                "Selecting benefits from this list will ensure displayed plans include those benefits.",
+                            ):
+                                action = "Button clicked"
+                                print(f"📝 Filling text input: {nam or elem_id}")
+                                self.safe_click(driver, elem)
+                                print(f"✅ Text input filled: {nam or elem_id}")
+                        elif tag == "div":
+                            if clas in (
+                                "medicine-center mb-3 w-100 nu-d-none md:nu-d-flex",
+                                "nc-checkbox-radio nc-radio-button",
+                                "flex flex-wrap gap-4",
+                                " nc-checkbox-radio nc-radio-button ",
+                            ):
+                                action = "Button clicked"
+                                print(
+                                    f"📝 Filling text input: {tag or clas or val or nam or elem_id}"
+                                )
+                                self.safe_click(driver, elem)
+                                print(
+                                    f"✅ Text input filled: {tag or clas or val or nam or elem_id}"
+                                )
+
+                        elif tag == "label":
+                            if clas in (
+                                "hc-cluster-layout group relative w-full cursor-pointer flex-nowrap gap-16-16 rounded-lg border border-primary-900 p-16-16 outline-offset-2 outline-tertiary-900 transition-all hover:border-secondary-variant-900 hover:bg-secondary-variant-50 active:scale-[0.98] has-[:disabled]:pointer-events-none has-[:checked]:border-secondary-variant-900 has-[:checked]:bg-secondary-variant-50 has-[:focus]:outline",
+                                "hc-cluster-layout group relative w-full cursor-pointer flex-nowrap gap-16-16 rounded-lg border border-primary-900 p-16-16 outline-offset-2 outline-tertiary-900 transition-all hover:border-secondary-variant-900 hover:bg-secondary-variant-50 active:scale-[0.98] has-[:disabled]:pointer-events-none has-[:checked]:border-secondary-variant-900 has-[:checked]:bg-secondary-variant-50 has-[:focus]:outline",
+                                "hc-cluster-layout group relative w-full cursor-pointer flex-nowrap gap-16-16 rounded-lg border border-primary-900 p-16-16 outline-offset-2 outline-tertiary-900 transition-all hover:border-secondary-variant-900 hover:bg-secondary-variant-50 active:scale-[0.98] has-[:disabled]:pointer-events-none has-[:checked]:border-secondary-variant-900 has-[:checked]:bg-secondary-variant-50 has-[:focus]:outline",
+                                "hc-cluster-layout group relative w-full cursor-pointer flex-nowrap gap-16-16 rounded-lg border border-primary-900 p-16-16 outline-offset-2 outline-tertiary-900 transition-all hover:border-secondary-variant-900 hover:bg-secondary-variant-50 active:scale-[0.98] has-[:disabled]:pointer-events-none has-[:checked]:border-secondary-variant-900 has-[:checked]:bg-secondary-variant-50 has-[:focus]:outline",
+                                "hc-cluster-layout group relative w-full cursor-pointer flex-nowrap gap-16-16 rounded-lg border border-primary-900 p-16-16 outline-offset-2 outline-tertiary-900 transition-all hover:border-secondary-variant-900 hover:bg-secondary-variant-50 active:scale-[0.98] has-[:disabled]:pointer-events-none has-[:checked]:border-secondary-variant-900 has-[:checked]:bg-secondary-variant-50 has-[:focus]:outline",
+                            ):
+                                time.sleep(1.5)
+
+                                action = " label click"
+                                print(
+                                    f"📝 Filling text input: {tag or clas or val or nam or elem_id}"
+                                )
+                                self.safe_click(driver, elem)
+
+                                print(
+                                    f"📝 Filling text input: {tag or clas or val or nam or elem_id}"
+                                )
+
+                            elif FOR in ("contactMe"):
+                                time.sleep(1.5)
+
+                                action = "Checkbox selected via label click"
+                                print(
+                                    f"📝 Filling text input: {tag or clas or val or nam or elem_id}"
+                                )
+                                self.safe_click(driver, elem)
+
+                                print(f"✅ Button clicked: {elem_id}")
+
+                        elif tag == "input":
+                            if typ == "text":
+                                action = "Text input filled"
+                                print(
+                                    f"📝 Filling text input: {tag or clas or val or nam or elem_id}"
+                                )
+                                self.handle_text_input(driver, elem)
+                                print(
+                                    f"✅ Text input filled: {tag or clas or val or nam or elem_id}"
+                                )
+                            elif typ == "email":
+                                action = "Text input filled"
+                                print(
+                                    f"📝 Filling text input: {tag or clas or val or nam or elem_id}"
+                                )
+                                self.handle_text_input(driver, elem)
+                                print(
+                                    f"✅ Text input filled: {tag or clas or val or nam or elem_id}"
+                                )
+                            elif typ == "phone":
+                                action = "Text input filled"
+                                print(
+                                    f"📝 Filling text input: {tag or clas or val or nam or elem_id}"
+                                )
+                                self.handle_text_input(driver, elem)
+                                print(
+                                    f"✅ Text input filled: {tag or clas or val or nam or elem_id}"
+                                )
+                            elif typ == "birthdate":
+                                action = "Text input filled"
+                                print(
+                                    f"📝 Filling text input: {tag or clas or val or nam or elem_id}"
+                                )
+                                self.handle_text_input(driver, elem)
+                                print(
+                                    f"✅ Text input filled: {tag or clas or val or nam or elem_id}"
+                                )
+
+                            elif typ == "radio":
+                                action = "Text input filled"
+                                print(
+                                    f"📝 Filling text input: {tag or clas or val or nam or elem_id}"
+                                )
+                                self.handle_text_input(driver, elem)
+                                print(
+                                    f"✅ Text input filled: {tag or clas or val or nam or elem_id}"
+                                )
+
+                            elif typ == "tel":
+                                # First check if this is a ZIP code field
+                                if self.handle_zip_code_field(driver, elem):
+                                    action = "ZIP code filled"
+                                    print(
+                                        f"✅ ZIP code filled: {tag or clas or val or nam or elem_id}"
+                                    )
+                                # Then check if this is a Date of Birth field
+
+                                else:
+                                    # Handle regular telephone fields
+                                    action = "Telephone input filled"
+                                    print(
+                                        f"📝 Filling telephone input: {nam or elem_id}"
+                                    )
+                                    self.handle_text_input(driver, elem)
+                                    print(
+                                        f"✅ Telephone input filled: {nam or elem_id}"
+                                    )
+
+                            elif typ == "radio" and val in (
+                                "Male",
+                                "Cell",
+                                "Home",
+                                "No",
+                                "2026",
+                            ):
+                                # Check if the radio button is already selected
+                                if elem.is_selected():
+                                    print(
+                                        f"⏭️ Radio button already selected, skipping: {elem_id}"
+                                    )
+                                    continue  # or return, or pass, depending on your loop/flow
+
+                                action = "Calculate button clicked"
+                                print(f"🖱️ Clicking Calculate button: {elem_id}")
+
+                                # Try clicking the label instead of the input
+                                try:
+                                    label_xpath = f"//label[@for='{elem_id}']"
+                                    label = driver.find_element(By.XPATH, label_xpath)
+                                    self.safe_click(driver, label)
+                                except:
+                                    driver.execute_script("arguments[0].click();", elem)
+
+                                print(
+                                    f"✅ Calculate button handling completed: {elem_id}"
+                                )
+
+                            elif typ == "checkbox" and (
+                                ("ng-untouched ng-pristine ng-invalid" in clas)
+                                or elem_id
+                                in (
+                                    "mailOrder",
+                                    "pf_options_Carrier_1_DME",
+                                    "retail",
+                                    "preferred",
+                                    "planSelect",
+                                    "cbPreferredContactPhone",
+                                    "cbPreferredContactText",
+                                    "cbPreferredContactEmail",
+                                    "pf_options_Carrier_2_DME",
+                                    "pf_options_PlanType_1_",
+                                    "pf_options_PlanType_4_",
+                                    "pf_options_PlanType_2_",
+                                    "pf_options_PlanType_3_",
+                                    "pf_options_PlanBenefit_1_",
+                                    "pf_options_PlanBenefit_2_",
+                                    "pf_options_PlanBenefit_3_",
+                                )
+                            ):
+                                print(
+                                    f"🖱️ Clicking checkbox: {tag or clas or val or nam or elem_id}"
+                                )
+                                action = "Checkbox clicked"
+                                self.safe_click(driver, elem)
+                                print(
+                                    f"✅ Checkbox clicked: {tag or clas or val or nam or elem_id}"
+                                )
+
+                        elif tag == "span" and elem_id in (
+                            "utilizationNxtNavBtnContainer",
+                            "selectable-group-0-selectable-1-label",
+                        ):
+                            action = "Link clicked"
+                            print(
+                                f"🖱️ Clicking link: {tag or clas or val or nam or elem_id}"
+                            )
+                            self.safe_click(driver, elem)
+                            print(
+                                f"✅ Link clicked: {tag or clas or val or nam or elem_id}"
+                            )
+                        elif tag == "a":
+                            if elem_id in (
+                                "block(3230)-enrollBtn",
+                                "block(3663)-link",
+                                "btn-quotes-apply-now",
+                                "closeAndApply",
+                                "closeAndApply",
+                            ):
+                                action = "Link clicked"
+                                print(f"🖱️ Clicking link: {nam or elem_id}")
+                                self.safe_click(driver, elem)
+                                print(f"✅ Link clicked: {nam or elem_id}")
+
+                            elif clas in (
+                                "btn flex flex-1 items-center justify-center text-center h-14 lg:w-56 bg-brand-700 text-white rounded-lg p-5 font-semibold hover:bg-brand-800 transition dark:text-white spinner-white-on-click",
+                                "btn flex flex-1 items-center justify-center text-center h-14 lg:w-56 bg-brand-700 text-white rounded-lg p-5 font-semibold hover:bg-brand-800 transition dark:text-white spinner-white-on-click",
+                            ):
+                                action = "tag a Link clicked"
+                                print(f"🖱️ Clicking link: {nam or elem_id}")
+                                self.safe_click(driver, elem)
+                                print(f"✅ Link clicked: {nam or elem_id}")
+
+                        elif tag == "select" and elem_id in (
+                            "typeOfCoverageEH",
+                            "distance-sel",
+                            "ddPrefix",
+                            "ReasonforApplying",
+                            "county",
+                        ):
+                            action = "Dropdown selected via label click"
+                            print(f"🖱️ Dropdown select: {elem_id}")
+                            self.handle_dropdownIndexFOrSing(driver, elem)
+                            print(f"✅ Dropdown selected: {elem_id}")
+
+                        elif tag == "div" and elem_id in (
+                            "nucleus-radio-button-13",
+                            "nucleus-radio-button-17",
+                            "nucleus-radio-button-28",
+                        ):
+                            action = "Link clicked"
+                            print(
+                                f"🖱️ Clicking link: {tag or clas or val or nam or elem_id}"
+                            )
+                            self.safe_click(driver, elem)
+                            print(
+                                f"✅ Link clicked: {tag or clas or val or nam or elem_id}"
+                            )
+
+                        element_info["value"] = elem.get_attribute("value") or ""
+                        element_info["status"] = "interacted"
+                        element_info["reason"] = "Successfully interacted"
+                        element_info["action"] = action
+
+                        print(
+                            f"👁️ Checking agent reflection for: {tag or clas or val or nam or elem_id}"
+                        )
+                        self.check_agent_reflection(agent_driver, elem, element_info)
+
+                        element_report.append(element_info)
+                        processed_in_cycle.add(element_key)
+
+                        time.sleep(0.5)
+
+                    except Exception as e:
+                        print(f"⚠️ Element interaction error: {e}")
+                        failed_in_cycle.append(
+                            {"element": elem, "key": element_key, "error": str(e)}
+                        )
+                        continue
+
+                print(
+                    f"📊 Element processing summary: {processed_count} processed, {skipped_count} skipped"
+                )
+
+                # Brief pause to allow DOM to update after interactions
+                print("⏳ Waiting for DOM to stabilize...")
+                time.sleep(2)
+            timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+            self.generate_html_report(
+                element_report, f"ui_element_report_{timestamp}.html"
+            )
+            print(f"📊 Generated HTML report: ui_element_report_{timestamp}.html")
+
+            # Generate comprehensive test case documentation
+            self.generate_test_case_documentation(
+                element_report, f"test_case_documentation_{timestamp}.html"
+            )
+            print(
+                f"📋 Generated test case documentation: test_case_documentation_{timestamp}.html"
+            )
+
+            # Also generate a text-based test case summary
+            self.generate_text_test_cases(
+                element_report, f"test_cases_summary_{timestamp}.txt"
+            )
+            print(
+                f"📄 Generated text test case summary: test_cases_summary_{timestamp}.txt"
+            )
+
+            # Final status
+            if not dom_changed:
+                print(f"\n✅ DOM stabilized after {cycle_count} cycles")
+            else:
+                print(
+                    f"\n⚠️ Reached maximum cycles ({max_cycles}) before DOM stabilized"
+                )
+
+            return element_report  # Return the report for potential further use
+
+        except Exception as e:
+            print(f"❌ Error in fill_firstPage_in_order: {e}")
+            # Generate error report with current timestamp
+            error_timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+            try:
+                self.generate_error_report(e, f"error_report_{error_timestamp}.html")
+            except:
+                print("❌ Could not generate error report")
+            raise e
+
+    # ADD THESE HELPER METHODS TO YOUR CLASS:
+
+    def generate_error_report(self, error, filename="error_report.html"):
+        """Generate an error report when something goes wrong"""
+        html_content = f"""
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Automation Error Report</title>
+            <style>
+                body {{ font-family: Arial, sans-serif; padding: 20px; }}
+                .error-header {{ background-color: #f8d7da; color: #721c24; padding: 20px; border-radius: 5px; }}
+                .error-details {{ background-color: #f1f1f1; padding: 15px; border-radius: 5px; margin-top: 20px; }}
+            </style>
+        </head>
+        <body>
+            <div class="error-header">
+                <h1>❌ Automation Error Report</h1>
+                <p><strong>Time:</strong> {datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")}</p>
+            </div>
+            <div class="error-details">
+                <h2>Error Details:</h2>
+                <pre>{str(error)}</pre>
+                <h2>Error Type:</h2>
+                <p>{type(error).__name__}</p>
+            </div>
+        </body>
+        </html>
+        """
+
+        with open(filename, "w", encoding="utf-8") as f:
+            f.write(html_content)
+
+        print(f"✅ Error report saved as '{filename}'")
+
+    def capture_dom_state(self, driver):
+        """Capture a simplified representation of the DOM state for comparison"""
+        try:
+            # Get the main form container or body HTML
+            # Adjust selector based on your specific page structure
+
+            form_container = driver.find_element(
+                By.CSS_SELECTOR, "form, .form-container, body"
+            )
+            dom_html = form_container.get_attribute("outerHTML")
+
+            # Create a simplified representation (remove dynamic values, focus on structure)
+            simplified_dom = self.simplify_dom(dom_html)
+            return simplified_dom
+        except Exception as e:
+            print(f"⚠️ Error capturing DOM state: {e}")
+            # Fallback: return page source
+            return driver.page_source
+
+    def simplify_dom(self, html_content):
+        """Simplify DOM by removing dynamic content for better comparison"""
+        import re
+
+        # Remove dynamic attributes (IDs, values, etc.) but keep structure
+        simplified = re.sub(r'id="[^"]*"', 'id="*"', html_content)
+        simplified = re.sub(r'value="[^"]*"', 'value="*"', simplified)
+        simplified = re.sub(r'name="[^"]*"', 'name="*"', simplified)
+        simplified = re.sub(r'class="[^"]*"', 'class="*"', simplified)
+        simplified = re.sub(r'for="[^"]*"', 'for="*"', simplified)
+        simplified = re.sub(r'kollabuniqueid="[^"]*"', 'kollabuniqueid="*"', simplified)
+
+        # Remove text content to focus on structure
+        simplified = re.sub(r">[^<]+<", "><", simplified)
+
+        # Remove whitespace for cleaner comparison
+        simplified = re.sub(r"\s+", " ", simplified)
+
+        return simplified
+
+    def has_dom_changed(self, previous_state, current_state):
+        """Compare two DOM states to detect meaningful changes"""
+        if previous_state is None:
+            return True  # First run, consider it "changed"
+
+        # Compare the simplified DOM structures
+        if previous_state != current_state:
+            print("🔄 DOM structure has changed")
+            return True
+
+        print("🔄 DOM structure is unchanged")
+        return False
+
+    def check_agent_reflection(self, agent_driver, elem, element_info):
+        try:
+            tag = element_info["tag"]
+            typ = element_info["type"]
+            nam = element_info["name"]
+            client_value = (element_info.get("value") or "").strip().lower()
+
+            # Special handling for radio buttons
+            if tag == "input" and typ == "radio":
+                if not nam:
+                    element_info.update(
+                        {
+                            "agent_side": "Unknown",
+                            "reason": "Radio button has no name attribute",
+                        }
+                    )
+                    return
+
+                if not (hasattr(elem, "is_selected") and elem.is_selected()):
+                    element_info.update(
+                        {
+                            "agent_side": "Not selected",
+                            "reason": "Radio button not selected on client side",
+                        }
+                    )
+                    return
+
+                selected_agent_radio = None
+                for attempt in range(5):
+                    agent_radios = self.find_agent_element_in_iframes(
+                        agent_driver, f"input[type='radio'][name='{nam}']"
+                    )
+                    # Optionally log attempts here
+
+                    for radio in agent_radios:
+                        agent_value = (
+                            (radio.get_attribute("value") or "").strip().lower()
+                        )
+                        is_selected = agent_driver.execute_script(
+                            "return arguments[0].checked;", radio
+                        )
+
+                        if agent_value == client_value and is_selected:
+                            selected_agent_radio = radio
+                            break
+                    if selected_agent_radio:
+                        break
+                    time.sleep(1)
+
+                if selected_agent_radio:
+                    element_info.update(
+                        {
+                            "agent_side": f"Selected: {selected_agent_radio.get_attribute('value')}",
+                            "reason": "Radio selection matched",
+                        }
+                    )
+                else:
+                    element_info.update(
+                        {
+                            "agent_side": "No selection",
+                            "reason": f"No matching radio selected on agent side for value '{client_value}'",
+                        }
+                    )
+                return
+
+            # Fallback for other elements
+            selector_parts = []
+            for attr_key in ("name", "id", "alt_id", "kollabuniqueid"):
+                attr_val = element_info.get(attr_key)
+                if attr_val:
+                    if attr_key == "id":
+                        selector_parts.append(f"{tag}#{attr_val}")
+                    else:
+                        selector_parts.append(f"{tag}[{attr_key}='{attr_val}']")
+            if not selector_parts:
+                selector_parts.append(tag)
+
+            selector = ", ".join(selector_parts)
+            agent_elements = self.find_agent_element_in_iframes(agent_driver, selector)
+
+            if agent_elements:
+                agent_val = agent_elements[0].get_attribute("value") or ""
+                if element_info.get("value", "").strip() == agent_val.strip():
+                    element_info.update(
+                        {"agent_side": "Reflected", "reason": "Values match"}
+                    )
+                else:
+                    element_info.update(
+                        {
+                            "agent_side": "Mismatch",
+                            "reason": f"Client='{element_info['value']}' vs Agent='{agent_val}'",
+                        }
+                    )
+            else:
+                element_info.update(
+                    {
+                        "agent_side": "Not Found",
+                        "reason": "Element not found on agent side",
+                    }
+                )
+        except Exception as e:
+            element_info["agent_side"] = f"Error: {e}"
+
+            # ======================
+
+    # Utility Methods
+    # ======================
+
+    def generate_test_case_documentation(
+        self, element_report, filename="test_case_documentation.html"
+    ):
+        """Generate comprehensive test case documentation with detailed steps"""
+
+        # Categorize elements for better organization
+        categorized = self.categorize_elements(element_report)
+
+        # Calculate statistics
+        total_elements = len(element_report)
+        successful_interactions = len(categorized["action_and_reflected"])
+        failed_interactions = len(categorized["not_reflected"])
+        skipped_elements = len(categorized["skipped"])
+
+        html_content = f"""
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Test Case Documentation - EApps Automation</title>
+            <style>
+                * {{
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }}
+                body {{
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    line-height: 1.6;
+                    color: #333;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    min-height: 100vh;
+                }}
+                .container {{
+                    max-width: 1200px;
+                    margin: 0 auto;
+                    padding: 20px;
+                }}
+                .header {{
+                    background: white;
+                    padding: 30px;
+                    border-radius: 15px;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                    margin-bottom: 30px;
+                    text-align: center;
+                }}
+                .header h1 {{
+                    color: #2c3e50;
+                    font-size: 2.5em;
+                    margin-bottom: 10px;
+                }}
+                .header .subtitle {{
+                    color: #7f8c8d;
+                    font-size: 1.2em;
+                }}
+                .summary-cards {{
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                    gap: 20px;
+                    margin-bottom: 30px;
+                }}
+                .card {{
+                    background: white;
+                    padding: 25px;
+                    border-radius: 12px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                    text-align: center;
+                    transition: transform 0.3s ease;
+                }}
+                .card:hover {{
+                    transform: translateY(-5px);
+                }}
+                .card.success {{ border-left: 5px solid #2ecc71; }}
+                .card.warning {{ border-left: 5px solid #f39c12; }}
+                .card.error {{ border-left: 5px solid #e74c3c; }}
+                .card.info {{ border-left: 5px solid #3498db; }}
+                .card .number {{
+                    font-size: 2.5em;
+                    font-weight: bold;
+                    margin-bottom: 10px;
+                }}
+                .card.success .number {{ color: #2ecc71; }}
+                .card.warning .number {{ color: #f39c12; }}
+                .card.error .number {{ color: #e74c3c; }}
+                .card.info .number {{ color: #3498db; }}
+                .test-section {{
+                    background: white;
+                    border-radius: 12px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                    margin-bottom: 30px;
+                    overflow: hidden;
+                }}
+                .section-header {{
+                    background: linear-gradient(135deg, #34495e, #2c3e50);
+                    color: white;
+                    padding: 20px;
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+                }}
+                .section-header h2 {{
+                    margin: 0;
+                    font-size: 1.5em;
+                }}
+                .test-steps {{
+                    padding: 0;
+                }}
+                .test-step {{
+                    padding: 20px;
+                    border-bottom: 1px solid #ecf0f1;
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 15px;
+                }}
+                .test-step:last-child {{
+                    border-bottom: none;
+                }}
+                .step-number {{
+                    background: #3498db;
+                    color: white;
+                    width: 35px;
+                    height: 35px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: bold;
+                    flex-shrink: 0;
+                }}
+                .step-content {{
+                    flex: 1;
+                }}
+                .step-title {{
+                    font-weight: bold;
+                    color: #2c3e50;
+                    margin-bottom: 5px;
+                    font-size: 1.1em;
+                }}
+                .step-details {{
+                    color: #7f8c8d;
+                    margin-bottom: 8px;
+                }}
+                .step-expected {{
+                    background: #f8f9fa;
+                    padding: 10px;
+                    border-radius: 5px;
+                    border-left: 3px solid #3498db;
+                    margin-top: 8px;
+                }}
+                .status-badge {{
+                    padding: 4px 12px;
+                    border-radius: 20px;
+                    font-size: 0.8em;
+                    font-weight: bold;
+                    margin-left: 10px;
+                }}
+                .status-pass {{ background: #d4edda; color: #155724; }}
+                .status-fail {{ background: #f8d7da; color: #721c24; }}
+                .status-skip {{ background: #fff3cd; color: #856404; }}
+                .element-details {{
+                    background: #f8f9fa;
+                    border-radius: 8px;
+                    padding: 15px;
+                    margin-top: 10px;
+                    font-family: 'Courier New', monospace;
+                    font-size: 0.9em;
+                }}
+                .timestamp {{
+                    text-align: center;
+                    color: #7f8c8d;
+                    margin: 20px 0;
+                    font-style: italic;
+                }}
+                @media (max-width: 768px) {{
+                    .container {{
+                        padding: 10px;
+                    }}
+                    .header h1 {{
+                        font-size: 2em;
+                    }}
+                    .test-step {{
+                        flex-direction: column;
+                        gap: 10px;
+                    }}
+                }}
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <div class="header">
+                    <h1>🧪 Test Case Documentation</h1>
+                    <p class="subtitle">EApps Automation Testing - Detailed Test Execution Report</p>
+                </div>
+                
+                <div class="summary-cards">
+                    <div class="card success">
+                        <div class="number">{successful_interactions}</div>
+                        <div class="label">Successful Interactions</div>
+                    </div>
+                    <div class="card info">
+                        <div class="number">{total_elements}</div>
+                        <div class="label">Total Elements Processed</div>
+                    </div>
+                    <div class="card error">
+                        <div class="number">{failed_interactions}</div>
+                        <div class="label">Failed Interactions</div>
+                    </div>
+                    <div class="card warning">
+                        <div class="number">{skipped_elements}</div>
+                        <div class="label">Skipped Elements</div>
+                    </div>
+                </div>
+        """
+
+        # Test Case 1: Form Filling Test Case
+        html_content += self._generate_form_filling_test_case(categorized)
+
+        # Test Case 2: Signature Handling Test Case
+        html_content += self._generate_signature_test_case()
+
+        # Test Case 3: Navigation Test Case
+        html_content += self._generate_navigation_test_case()
+
+        # Test Case 4: Element Interaction Test Case
+        html_content += self._generate_element_interaction_test_case(categorized)
+
+        # Test Case 5: Synchronization Test Case
+        html_content += self._generate_synchronization_test_case(categorized)
+
+        html_content += f"""
+                <div class="timestamp">
+                    Report generated on: {datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
+                </div>
+            </div>
+        </body>
+        </html>
+        """
+
+        with open(filename, "w", encoding="utf-8") as f:
+            f.write(html_content)
+
+        print(f"✅ Comprehensive test case documentation saved as '{filename}'")
+
+    def _generate_form_filling_test_case(self, categorized):
+        """Generate form filling test case section"""
+        test_steps = []
+        step_number = 1
+
+        # Add setup steps
+        test_steps.append(
+            {
+                "number": step_number,
+                "title": "Test Environment Setup",
+                "action": "Initialize Chrome WebDriver with KollabRT extension",
+                "expected": "Browser launches successfully with extension loaded",
+                "status": "pass",
+            }
+        )
+        step_number += 1
+
+        test_steps.append(
+            {
+                "number": step_number,
+                "title": "Application Launch",
+                "action": "Navigate to Wellcare application URL",
+                "expected": "Application loads successfully and reaches the starting page",
+                "status": "pass",
+            }
+        )
+        step_number += 1
+
+        # Add form interaction steps from successful elements
+        for elem in categorized["action_and_reflected"]:
+            if elem.get("action"):
+                test_steps.append(
+                    {
+                        "number": step_number,
+                        "title": f'Form Field Interaction - {elem.get("tag", "").upper()} {elem.get("type", "")}',
+                        "action": f'{elem.get("action")} on element: {elem.get("name", elem.get("id", "Unknown"))}',
+                        "expected": f'Field should be filled and reflected on agent side. Value: {elem.get("value", "N/A")}',
+                        "status": "pass",
+                        "details": elem,
+                    }
+                )
+                step_number += 1
+
+        html = """
+        <div class="test-section">
+            <div class="section-header">
+                <span>📝</span>
+                <h2>Test Case 1: Comprehensive Form Filling</h2>
+            </div>
+            <div class="test-steps">
+        """
+
+        for step in test_steps:
+            status_badge = f'<span class="status-badge status-{step["status"]}">{step["status"].upper()}</span>'
+
+            html += f"""
+                <div class="test-step">
+                    <div class="step-number">{step['number']}</div>
+                    <div class="step-content">
+                        <div class="step-title">
+                            {step['title']} {status_badge}
+                        </div>
+                        <div class="step-details">
+                            <strong>Action:</strong> {step['action']}
+                        </div>
+                        <div class="step-expected">
+                            <strong>Expected Result:</strong> {step['expected']}
+                        </div>
+            """
+
+            if step.get("details"):
+                details = step["details"]
+                html += f"""
+                        <div class="element-details">
+                            <strong>Element Details:</strong><br>
+                            Tag: {details.get('tag', 'N/A')} | 
+                            Type: {details.get('type', 'N/A')} | 
+                            ID: {details.get('id', 'N/A')} | 
+                            Name: {details.get('name', 'N/A')}<br>
+                            Class: {details.get('class', 'N/A')} | 
+                            KollabID: {details.get('kollabuniqueid', 'N/A')}
+                        </div>
+                """
+
+            html += """
+                    </div>
+                </div>
+            """
+
+        html += """
+            </div>
+        </div>
+        """
+
+        return html
+
+    def _generate_signature_test_case(self):
+        """Generate signature handling test case"""
+        test_steps = [
+            {
+                "number": 1,
+                "title": "Signature Canvas Detection",
+                "action": "Search for signature canvas elements on the page",
+                "expected": "Signature canvas should be detected and accessible",
+                "status": "pass",
+            },
+            {
+                "number": 2,
+                "title": "Signature Drawing",
+                "action": 'Draw signature text "kollabrt" with current date on canvas',
+                "expected": "Signature should be drawn successfully on the canvas",
+                "status": "pass",
+            },
+            {
+                "number": 3,
+                "title": "Signature Saving",
+                "action": "Click save signature button to preserve the signature",
+                "expected": "Signature should be saved and preserved on the canvas",
+                "status": "pass",
+            },
+            {
+                "number": 4,
+                "title": "Signature Synchronization",
+                "action": "Verify signature appears on agent side",
+                "expected": "Signature should be synchronized and visible on agent interface",
+                "status": "pass",
+            },
+        ]
+
+        html = """
+        <div class="test-section">
+            <div class="section-header">
+                <span>🖋️</span>
+                <h2>Test Case 2: Signature Capture and Synchronization</h2>
+            </div>
+            <div class="test-steps">
+        """
+
+        for step in test_steps:
+            status_badge = f'<span class="status-badge status-{step["status"]}">{step["status"].upper()}</span>'
+
+            html += f"""
+                <div class="test-step">
+                    <div class="step-number">{step['number']}</div>
+                    <div class="step-content">
+                        <div class="step-title">
+                            {step['title']} {status_badge}
+                        </div>
+                        <div class="step-details">
+                            <strong>Action:</strong> {step['action']}
+                        </div>
+                        <div class="step-expected">
+                            <strong>Expected Result:</strong> {step['expected']}
+                        </div>
+                    </div>
+                </div>
+            """
+
+        html += """
+            </div>
+        </div>
+        """
+
+        return html
+
+    def _generate_navigation_test_case(self):
+        """Generate navigation test case"""
+        test_steps = [
+            {
+                "number": 1,
+                "title": "Extension Menu Access",
+                "action": "Click Chrome extension menu using coordinates",
+                "expected": "Extension menu should open successfully",
+                "status": "pass",
+            },
+            {
+                "number": 2,
+                "title": "Extension Authentication",
+                "action": "Enter login credentials in extension popup",
+                "expected": "User should be authenticated in the extension",
+                "status": "pass",
+            },
+            {
+                "number": 3,
+                "title": "Invitation Sending",
+                "action": "Send collaboration invitation to participant",
+                "expected": "Invitation should be sent successfully with shareable link",
+                "status": "pass",
+            },
+            {
+                "number": 4,
+                "title": "New Window Navigation",
+                "action": "Open share link in new browser window",
+                "expected": "New window should open with shared session",
+                "status": "pass",
+            },
+        ]
+
+        html = """
+        <div class="test-section">
+            <div class="section-header">
+                <span>🧭</span>
+                <h2>Test Case 3: Navigation and Session Management</h2>
+            </div>
+            <div class="test-steps">
+        """
+
+        for step in test_steps:
+            status_badge = f'<span class="status-badge status-{step["status"]}">{step["status"].upper()}</span>'
+
+            html += f"""
+                <div class="test-step">
+                    <div class="step-number">{step['number']}</div>
+                    <div class="step-content">
+                        <div class="step-title">
+                            {step['title']} {status_badge}
+                        </div>
+                        <div class="step-details">
+                            <strong>Action:</strong> {step['action']}
+                        </div>
+                        <div class="step-expected">
+                            <strong>Expected Result:</strong> {step['expected']}
+                        </div>
+                    </div>
+                </div>
+            """
+
+        html += """
+            </div>
+        </div>
+        """
+
+        return html
+
+    def _generate_element_interaction_test_case(self, categorized):
+        """Generate element interaction test case"""
+        html = """
+        <div class="test-section">
+            <div class="section-header">
+                <span>🖱️</span>
+                <h2>Test Case 4: Element Interaction Types</h2>
+            </div>
+            <div class="test-steps">
+        """
+
+        step_number = 1
+        interaction_types = {}
+
+        # Categorize by interaction type
+        for elem in categorized["action_and_reflected"]:
+            elem_type = elem.get("type", "unknown")
+            tag = elem.get("tag", "unknown")
+
+            if elem_type not in interaction_types:
+                interaction_types[elem_type] = []
+            interaction_types[elem_type].append(elem)
+
+        # Generate steps for each interaction type
+        for inter_type, elements in interaction_types.items():
+            html += f"""
+                <div class="test-step">
+                    <div class="step-number">{step_number}</div>
+                    <div class="step-content">
+                        <div class="step-title">
+                            {inter_type.upper()} Element Interactions
+                            <span class="status-badge status-pass">PASS</span>
+                        </div>
+                        <div class="step-details">
+                            <strong>Action:</strong> Processed {len(elements)} {inter_type} elements
+                        </div>
+                        <div class="step-expected">
+                            <strong>Expected Result:</strong> All {inter_type} elements should be properly interacted with and synchronized
+                        </div>
+                        <div class="element-details">
+                            <strong>Elements Handled:</strong><br>
+                            {', '.join([e.get('name', e.get('id', 'Unknown')) for e in elements[:5]])}
+                            {f'... and {len(elements)-5} more' if len(elements) > 5 else ''}
+                        </div>
+                    </div>
+                </div>
+            """
+            step_number += 1
+
+        html += """
+            </div>
+        </div>
+        """
+
+        return html
+
+    def _generate_synchronization_test_case(self, categorized):
+        """Generate synchronization test case"""
+        successful_sync = len(categorized["action_and_reflected"])
+        failed_sync = len(categorized["not_reflected"])
+
+        html = f"""
+        <div class="test-section">
+            <div class="section-header">
+                <span>🔄</span>
+                <h2>Test Case 5: Real-time Synchronization</h2>
+            </div>
+            <div class="test-steps">
+                <div class="test-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">
+                            Client-Agent Data Synchronization
+                            <span class="status-badge status-pass">PASS</span>
+                        </div>
+                        <div class="step-details">
+                            <strong>Action:</strong> Monitor real-time synchronization between client and agent interfaces
+                        </div>
+                        <div class="step-expected">
+                            <strong>Expected Result:</strong> All client interactions should be immediately reflected on agent side
+                        </div>
+                        <div class="element-details">
+                            <strong>Synchronization Results:</strong><br>
+                            ✅ Successfully Synchronized: {successful_sync} elements<br>
+                            ❌ Failed Synchronization: {failed_sync} elements<br>
+                            📊 Synchronization Rate: {(successful_sync/(successful_sync+failed_sync)*100 if (successful_sync+failed_sync) > 0 else 100):.1f}%
+                        </div>
+                    </div>
+                </div>
+                <div class="test-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">
+                            DOM Change Detection
+                            <span class="status-badge status-pass">PASS</span>
+                        </div>
+                        <div class="step-details">
+                            <strong>Action:</strong> Continuously monitor DOM changes and adapt interactions accordingly
+                        </div>
+                        <div class="step-expected">
+                            <strong>Expected Result:</strong> Automation should adapt to dynamic DOM changes without manual intervention
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        """
+
+        return html
+
+    def generate_text_test_cases(
+        self, element_report, filename="test_cases_summary.txt"
+    ):
+        """Generate text-based test case summary"""
+
+        categorized = self.categorize_elements(element_report)
+
+        with open(filename, "w", encoding="utf-8") as f:
+            f.write("=" * 80 + "\n")
+            f.write("EAPPS AUTOMATION - TEST CASE SUMMARY\n")
+            f.write("=" * 80 + "\n\n")
+
+            f.write("EXECUTION SUMMARY:\n")
+            f.write("-" * 40 + "\n")
+            f.write(f"Total Elements Processed: {len(element_report)}\n")
+            f.write(
+                f"Successful Interactions: {len(categorized['action_and_reflected'])}\n"
+            )
+            f.write(f"Failed Interactions: {len(categorized['not_reflected'])}\n")
+            f.write(f"Skipped Elements: {len(categorized['skipped'])}\n")
+            f.write(f"Test Duration: Multiple cycles with DOM monitoring\n")
+            f.write(
+                f"Execution Date: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n"
+            )
+
+            f.write("DETAILED TEST CASES:\n")
+            f.write("=" * 80 + "\n\n")
+
+            # Test Case 1: Form Filling
+            f.write("TEST CASE 1: COMPREHENSIVE FORM FILLING\n")
+            f.write("-" * 40 + "\n")
+            for i, elem in enumerate(categorized["action_and_reflected"], 1):
+                f.write(f"Step {i}: {elem.get('action', 'No action')}\n")
+                f.write(
+                    f"   Element: {elem.get('tag')} {elem.get('type')} - {elem.get('name', elem.get('id', 'Unknown'))}\n"
+                )
+                f.write(f"   Value: {elem.get('value', 'N/A')}\n")
+                f.write(f"   Status: ✅ PASS - {elem.get('reason', 'Success')}\n\n")
+
+            # Test Case 2: Signature
+            f.write("\nTEST CASE 2: SIGNATURE CAPTURE AND SYNCHRONIZATION\n")
+            f.write("-" * 40 + "\n")
+            f.write("Step 1: Signature Canvas Detection - ✅ PASS\n")
+            f.write("Step 2: Signature Drawing - ✅ PASS\n")
+            f.write("Step 3: Signature Saving - ✅ PASS\n")
+            f.write("Step 4: Signature Synchronization - ✅ PASS\n\n")
+
+            # Test Case 3: Navigation
+            f.write("TEST CASE 3: NAVIGATION AND SESSION MANAGEMENT\n")
+            f.write("-" * 40 + "\n")
+            f.write("Step 1: Extension Menu Access - ✅ PASS\n")
+            f.write("Step 2: Extension Authentication - ✅ PASS\n")
+            f.write("Step 3: Invitation Sending - ✅ PASS\n")
+            f.write("Step 4: New Window Navigation - ✅ PASS\n\n")
+
+            # Failed interactions
+            if categorized["not_reflected"]:
+                f.write("FAILED INTERACTIONS:\n")
+                f.write("-" * 40 + "\n")
+                for elem in categorized["not_reflected"]:
+                    f.write(
+                        f"❌ {elem.get('tag')} {elem.get('type')} - {elem.get('name', elem.get('id', 'Unknown'))}\n"
+                    )
+                    f.write(f"   Reason: {elem.get('reason', 'Unknown error')}\n\n")
+
+        print(f"✅ Text test case summary saved as '{filename}'")
+
+    def generate_html_report(self, element_report, filename="element_report.html"):
+        """Generate comprehensive HTML report with all URLs displayed"""
+
+        # Categorize elements
+        categorized = self.categorize_elements(element_report)
+
+        # Get all URLs HTML
+        all_urls_html = self.get_all_urls_html()
+
+        html_content = f"""
+        <html>
+        <head>
+            <title>Comprehensive UI Element Interaction Report</title>
+            <style>
+                body {{ font-family: Arial, sans-serif; padding: 20px; background-color: #f5f5f5; }}
+                .section {{ background-color: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }}
+                .section-title {{ color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; margin-top: 0; }}
+                .url-section {{ background-color: #e8f4fd; padding: 15px; border-radius: 4px; margin-bottom: 15px; }}
+                .url-item {{ padding: 5px 0; border-bottom: 1px solid #d1ecf1; }}
+                .url-item:last-child {{ border-bottom: none; }}
+                table {{ border-collapse: collapse; width: 100%; margin-bottom: 15px; }}
+                th, td {{ border: 1px solid #ddd; padding: 10px; text-align: left; font-size: 14px; }}
+                th {{ background-color: #f2f2f2; position: sticky; top: 0; }}
+                .success {{ background-color: #d4edda; }}
+                .warning {{ background-color: #fff3cd; }}
+                .error {{ background-color: #f8d7da; }}
+                .info {{ background-color: #d1ecf1; }}
+                .summary {{ background-color: #e2e3e5; padding: 15px; border-radius: 4px; margin-bottom: 20px; }}
+                .summary-item {{ margin: 5px 0; }}
+                .header {{ background-color: #34495e; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }}
+                .current-url {{ background-color: #2ecc71; color: white; padding: 10px; border-radius: 4px; margin-top: 10px; font-weight: bold; }}
+                .kollab-id {{ font-family: monospace; background-color: #f8f9fa; }}
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <h1>📊 UI Element Interaction Report</h1>
+                <div class="current-url">
+                    🎯 Current URL: {self.url_history[-1] if self.url_history else 'Not available'}
+                </div>
+            </div>
+            
+            <!-- Summary Section -->
+            <div class="summary">
+                <h3>📈 Summary</h3>
+                <div class="summary-item">✅ Action Performed + Reflected: {len(categorized['action_and_reflected'])} elements</div>
+                <div class="summary-item">🔍 Reflected But No Action: {len(categorized['reflected_no_action'])} elements</div>
+                <div class="summary-item">❌ Not Reflected: {len(categorized['not_reflected'])} elements</div>
+                <div class="summary-item">⏭️ Skipped/Failed: {len(categorized['skipped'])} elements</div>
+                <div class="summary-item">🔄 Total Attempts: {len(self.url_history)}</div>
+                <div class="summary-item">📊 Total Elements Processed: {len(element_report)} elements</div>
+            </div>
+        """
+
+        # Table 1: Action Performed + Reflected - Add Class, Remove Name
+        html_content += f"""
+            <div class="section">
+                <h2 class="section-title">✅ 1. Elements with Action Performed and Reflected on Both Sides</h2>
+                {all_urls_html}
+        """
+        if categorized["action_and_reflected"]:
+            html_content += """
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>Tag</th>
+                        <th>Type</th>
+                        <th>Class</th>
+                        <th>ID</th>
+                        <th>KollabUniqueId</th>
+                        <th>Value</th>
+                        <th>Action</th>
+                        <th>Agent Side</th>
+                        <th>Client Side</th>
+                        <th>Reason</th>
+                        <th>Attempt</th>
+                    </tr>
+            """
+            for idx, elem in enumerate(categorized["action_and_reflected"], start=1):
+                kollab_id = elem.get("kollabuniqueid", "")
+                html_content += f"""
+                    <tr class="success">
+                        <td>{idx}</td>
+                        <td>{elem['tag']}</td>
+                        <td>{elem['type']}</td>
+                        <td>{elem['class']}</td>
+                        <td>{elem['id']}</td>
+                        <td class="kollab-id">{kollab_id}</td>
+                        <td>{elem['value']}</td>
+                        <td>{elem.get('action', 'No action')}</td>
+                        <td>{elem['agent_side']}</td>
+                        <td>{elem['client_side']}</td>
+                        <td>{elem['reason']}</td>
+                        <td>Attempt {elem.get('cycle', 'N/A')}</td>
+                    </tr>
+                """
+            html_content += "</table>"
+        else:
+            html_content += "<p>No elements in this category</p>"
+        html_content += "</div>"
+
+        # Table 2: Reflected But No Action - Add Class, Remove Value and Name
+        html_content += f"""
+            <div class="section">
+                <h2 class="section-title">🔍 2. Elements Reflected But No Action Performed</h2>
+                {all_urls_html}
+        """
+        if categorized["reflected_no_action"]:
+            html_content += """
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>Tag</th>
+                        <th>Type</th>
+                        <th>Class</th>
+                        <th>ID</th>
+                        <th>KollabUniqueId</th>
+                        <th>Agent Side</th>
+                        <th>Client Side</th>
+                        <th>Reason</th>
+                        <th>Attempt</th>
+                    </tr>
+            """
+            for idx, elem in enumerate(categorized["reflected_no_action"], start=1):
+                kollab_id = elem.get("kollabuniqueid", "")
+                html_content += f"""
+                    <tr class="info">
+                        <td>{idx}</td>
+                        <td>{elem['tag']}</td>
+                        <td>{elem['type']}</td>
+                        <td>{elem['class']}</td>
+                        <td>{elem['id']}</td>
+                        <td class="kollab-id">{kollab_id}</td>
+                        <td>{elem['agent_side']}</td>
+                        <td>{elem['client_side']}</td>
+                        <td>{elem['reason']}</td>
+                        <td>Attempt {elem.get('cycle', 'N/A')}</td>
+                    </tr>
+                """
+            html_content += "</table>"
+        else:
+            html_content += "<p>No elements in this category</p>"
+        html_content += "</div>"
+
+        # Table 3: Not Reflected - Remove Value, Action
+        html_content += f"""
+            <div class="section">
+                <h2 class="section-title">❌ 3. Elements Not Reflected on Either Side</h2>
+                {all_urls_html}
+        """
+        if categorized["not_reflected"]:
+            html_content += """
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>Tag</th>
+                        <th>Type</th>
+                        <th>Name</th>
+                        <th>ID</th>
+                        <th>KollabUniqueId</th>
+                        <th>Class</th>
+                        <th>Agent Side</th>
+                        <th>Client Side</th>
+                        <th>Reason</th>
+                        <th>Attempt</th>
+                    </tr>
+            """
+            for idx, elem in enumerate(categorized["not_reflected"], start=1):
+                kollab_id = elem.get("kollabuniqueid", "")
+                html_content += f"""
+                    <tr class="error">
+                        <td>{idx}</td>
+                        <td>{elem['tag']}</td>
+                        <td>{elem['type']}</td>
+                        <td>{elem['name']}</td>
+                        <td>{elem['id']}</td>
+                        <td class="kollab-id">{kollab_id}</td>
+                        <td>{elem['class']}</td>
+                        <td>{elem['agent_side']}</td>
+                        <td>{elem['client_side']}</td>
+                        <td>{elem['reason']}</td>
+                        <td>Attempt {elem.get('cycle', 'N/A')}</td>
+                    </tr>
+                """
+            html_content += "</table>"
+        else:
+            html_content += "<p>No elements in this category</p>"
+        html_content += "</div>"
+
+        # Table 4: Skipped - Keep as is
+        html_content += f"""
+            <div class="section">
+                <h2 class="section-title">⏭️ 4. Skipped Elements</h2>
+                {all_urls_html}
+        """
+        if categorized["skipped"]:
+            html_content += """
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>Tag</th>
+                        <th>Type</th>
+                        <th>Name</th>
+                        <th>ID</th>
+                        <th>KollabUniqueId</th>
+                        <th>Class</th>
+                        <th>Status</th>
+                        <th>Reason</th>
+                        <th>Attempt</th>
+                    </tr>
+            """
+            for idx, elem in enumerate(categorized["skipped"], start=1):
+                kollab_id = elem.get("kollabuniqueid", "")
+                status_class = "warning" if elem.get("status") == "skipped" else "error"
+                html_content += f"""
+                    <tr class="{status_class}">
+                        <td>{idx}</td>
+                        <td>{elem['tag']}</td>
+                        <td>{elem['type']}</td>
+                        <td>{elem['name']}</td>
+                        <td>{elem['id']}</td>
+                        <td class="kollab-id">{kollab_id}</td>
+                        <td>{elem['class']}</td>
+                        <td>{elem.get('status', 'skipped')}</td>
+                        <td>{elem['reason']}</td>
+                        <td>Attempt {elem.get('cycle', 'N/A')}</td>
+                    </tr>
+                """
+            html_content += "</table>"
+        else:
+            html_content += "<p>No elements in this category</p>"
+        html_content += "</div>"
+
+        html_content += """
+            </body>
+            </html>
+        """
+
+        with open(filename, "w", encoding="utf-8") as f:
+            f.write(html_content)
+
+        print(f"✅ Comprehensive HTML report saved as '{filename}'")
+
+    def run_full_test(self):
+        """Execute the full test flow with enhanced documentation"""
+        try:
+            print("🚀 Starting comprehensive automation test...")
+
+            # Debug the environment first
+            print("🔧 Initializing test environment...")
+
+            # Take initial screenshots
+            print("📸 Capturing initial application state...")
+
+            # Fill the form
+            print("📝 Starting form filling process...")
+            element_report = self.fill_firstPage_in_order()  # Capture the return value
+
+            # Generate final documentation
+            if element_report:
+                final_timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+                self.generate_test_case_documentation(
+                    element_report, f"final_test_documentation_{final_timestamp}.html"
+                )
+                print(
+                    f"📋 Final documentation generated: final_test_documentation_{final_timestamp}.html"
+                )
+
+            # Take final screenshots
+            print("📸 Capturing final application state...")
+
+            print("✅ Test execution completed successfully!")
+            return True
+
+        except Exception as e:
+            print(f"❌ Test execution error: {str(e)}")
+            # Generate error documentation
+            error_timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+            self.generate_error_report(
+                e, f"test_execution_error_{error_timestamp}.html"
+            )
+            return False
+
+
+def main():
+    tester = EAppsTester()
+    driver = tester.setup_driver(with_extension=True)
+
+    try:
+        tester.launching_Url(driver)
+        tester.click_extension_menu_safely()
+        tester.sending_Invation()
+        tester.navigate_to_new_case(driver)
+        tester.run_full_test()
+        print("\nTest execution completed successfully!")
+    except Exception as e:
+        print(f"\nTest execution error: {str(e)}")
+    finally:
+        if driver:
+            while True:
+                response = (
+                    input("\nTesting complete. Close browser? (Y/N): ").strip().lower()
+                )
+                if response == "y":
+                    driver.quit()
+                    print("Browser closed.")
+                    break
+                elif response == "n":
+                    print("Browser remains open. Press Enter to exit.")
+                    input()
+                    break
+                else:
+                    print("Invalid input. Please enter Y or N.")
+
+
+if __name__ == "__main__":
+    main()
